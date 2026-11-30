@@ -474,7 +474,7 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
      
       <h1 class="intro-title">Package<br>Design.</h1>
       <p class="intro-desc">Packaging that tells a story.</p>
-      <p class="intro-subdesc">Click on any project card to explore the details.</p>
+      <p class="intro-subdesc">Click a card to bring it forward, then click again to explore.</p>
     </div>
   </div>
 
@@ -594,7 +594,16 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
         <div class="pkg-card-cta">Open <div class="arrow-circle">→</div></div>
       </div>
     `;
-    el.addEventListener('click', () => openDetail(order[0]));
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+    el.setAttribute('aria-label', p.name + ': bring to front or open project');
+    el.addEventListener('click', () => selectCard(i));
+    el.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectCard(i);
+      }
+    });
     container.appendChild(el);
     cardEls.push(el);
   });
@@ -606,7 +615,39 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
 
   /* 自动轮播动画 */
   let swapInterval;
+  let resumeTimer;
   let tlActive = null;
+
+  function stopSwap() {
+    clearInterval(swapInterval);
+    clearTimeout(resumeTimer);
+  }
+
+  function selectCard(idx) {
+    if (document.getElementById('interactive-app').classList.contains('detail-open')) return;
+    stopSwap();
+    if (tlActive) { tlActive.kill(); tlActive = null; }
+    gsap.killTweensOf(cardEls);
+
+    // A second click on the front card opens that card's own project.
+    if (order[0] === idx) {
+      order.forEach((cardIdx, slotIdx) => placeNow(cardEls[cardIdx], makeSlot(slotIdx, order.length)));
+      openDetail(idx);
+      return;
+    }
+    order.splice(order.indexOf(idx), 1);
+    order.unshift(idx);
+    order.forEach((cardIdx, slotIdx) => {
+      const slot = makeSlot(slotIdx, order.length);
+      gsap.set(cardEls[cardIdx], { zIndex: slot.zIndex });
+      gsap.to(cardEls[cardIdx], {
+        x: slot.x, y: slot.y, z: slot.z,
+        duration: 0.65, ease: 'power2.out', overwrite: true
+      });
+    });
+    // Give visitors time to inspect or open their selection before rotating again.
+    resumeTimer = setTimeout(startSwap, 7000);
+  }
 
   function swap() {
     if (order.length < 2 || document.getElementById('interactive-app').classList.contains('detail-open')) return;
@@ -643,7 +684,10 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
     }, 'return');
   }
 
-  function startSwap() { swap(); swapInterval = setInterval(swap, SWAP_DELAY); }
+  function startSwap() {
+    stopSwap();
+    swapInterval = setInterval(swap, SWAP_DELAY);
+  }
   startSwap();
 
   /* ──────────────────────────
@@ -656,8 +700,9 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
   function openDetail(idx) {
     if (appSection.classList.contains('detail-open')) return;
     
-    clearInterval(swapInterval);
+    stopSwap();
     tlActive?.kill();
+    gsap.killTweensOf(cardEls);
 
     const p = PROJECTS[idx];
 
@@ -715,7 +760,8 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
       });
     });
 
-    setTimeout(() => { startSwap(); }, 800);
+    stopSwap();
+    resumeTimer = setTimeout(startSwap, 800);
   }
 
   /* ──────────────────────────
