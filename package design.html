@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Package Design — Carol</title>
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png?v=20261120">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,6 +425,12 @@
   p { font-size: 16px !important; }
   @media (max-width: 768px) { p { font-size: 15px !important; } }
 </style>
+<style>
+.nav-rabbit { position: relative; display: inline-block; flex: 0 0 26px; width: 26px; height: 26px; overflow: hidden; transform: translateY(-2px); }
+.nav-rabbit img { position: absolute; width: 165%; height: 165%; max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%); object-fit: contain; image-rendering: pixelated; }
+body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(-1px 0 0 white) drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white); }
+@media (max-width: 768px) { .nav-logo { margin-left: 0 !important; } .nav-rabbit { width: 20px; height: 20px; flex-basis: 20px; } }
+</style>
 </head>
 <body>
 
@@ -432,9 +438,7 @@
 
 <nav id="nav">
   <a href="index.html" class="nav-logo">
-    <svg viewBox="0 0 10 10" shape-rendering="crispEdges">
-      <path fill="var(--accent)" d="M2,2h2v1h-2z M6,2h2v1h-2z M1,3h8v2h-8z M2,5h6v1h-6z M3,6h4v1h-4z M4,7h2v1h-2z" />
-    </svg>
+    <span class="nav-rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>
     Carol.
   </a>
   
@@ -470,7 +474,7 @@
      
       <h1 class="intro-title">Package<br>Design.</h1>
       <p class="intro-desc">Packaging that tells a story.</p>
-      <p class="intro-subdesc">Click on any project card to explore the details.</p>
+      <p class="intro-subdesc">Click a card to bring it forward, then click again to explore.</p>
     </div>
   </div>
 
@@ -590,7 +594,16 @@
         <div class="pkg-card-cta">Open <div class="arrow-circle">→</div></div>
       </div>
     `;
-    el.addEventListener('click', () => openDetail(order[0]));
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+    el.setAttribute('aria-label', p.name + ': bring to front or open project');
+    el.addEventListener('click', () => selectCard(i));
+    el.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectCard(i);
+      }
+    });
     container.appendChild(el);
     cardEls.push(el);
   });
@@ -602,7 +615,39 @@
 
   /* 自动轮播动画 */
   let swapInterval;
+  let resumeTimer;
   let tlActive = null;
+
+  function stopSwap() {
+    clearInterval(swapInterval);
+    clearTimeout(resumeTimer);
+  }
+
+  function selectCard(idx) {
+    if (document.getElementById('interactive-app').classList.contains('detail-open')) return;
+    stopSwap();
+    if (tlActive) { tlActive.kill(); tlActive = null; }
+    gsap.killTweensOf(cardEls);
+
+    // A second click on the front card opens that card's own project.
+    if (order[0] === idx) {
+      order.forEach((cardIdx, slotIdx) => placeNow(cardEls[cardIdx], makeSlot(slotIdx, order.length)));
+      openDetail(idx);
+      return;
+    }
+    order.splice(order.indexOf(idx), 1);
+    order.unshift(idx);
+    order.forEach((cardIdx, slotIdx) => {
+      const slot = makeSlot(slotIdx, order.length);
+      gsap.set(cardEls[cardIdx], { zIndex: slot.zIndex });
+      gsap.to(cardEls[cardIdx], {
+        x: slot.x, y: slot.y, z: slot.z,
+        duration: 0.65, ease: 'power2.out', overwrite: true
+      });
+    });
+    // Give visitors time to inspect or open their selection before rotating again.
+    resumeTimer = setTimeout(startSwap, 7000);
+  }
 
   function swap() {
     if (order.length < 2 || document.getElementById('interactive-app').classList.contains('detail-open')) return;
@@ -639,7 +684,10 @@
     }, 'return');
   }
 
-  function startSwap() { swap(); swapInterval = setInterval(swap, SWAP_DELAY); }
+  function startSwap() {
+    stopSwap();
+    swapInterval = setInterval(swap, SWAP_DELAY);
+  }
   startSwap();
 
   /* ──────────────────────────
@@ -652,8 +700,9 @@
   function openDetail(idx) {
     if (appSection.classList.contains('detail-open')) return;
     
-    clearInterval(swapInterval);
+    stopSwap();
     tlActive?.kill();
+    gsap.killTweensOf(cardEls);
 
     const p = PROJECTS[idx];
 
@@ -711,7 +760,8 @@
       });
     });
 
-    setTimeout(() => { startSwap(); }, 800);
+    stopSwap();
+    resumeTimer = setTimeout(startSwap, 800);
   }
 
   /* ──────────────────────────
