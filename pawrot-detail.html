@@ -393,7 +393,15 @@
 body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(-1px 0 0 white) drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white); }
 @media (max-width: 768px) { .nav-logo { margin-left: 0 !important; font-size: 28px !important; gap: 6px !important; } .nav-rabbit { width: 20px; height: 20px; flex-basis: 20px; } }
 </style>
-</head>
+<style>
+@media(max-width:768px){
+nav:is(#main-nav,#nav){padding-inline:5vw!important}
+nav .nav-links{gap:clamp(7px,2.6vw,16px)!important}
+nav .nav-links>a,nav .nav-item-dropdown>a{font-size:clamp(10px,2.65vw,12px)!important;letter-spacing:.04em!important}
+nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
+}
+@media(max-width:365px){nav:is(#main-nav,#nav){padding-inline:3vw!important}nav .nav-links{gap:5px!important}nav .nav-logo{font-size:24px!important;gap:3px!important}}
+</style></head>
 <body>
 
 <div id="cursor"></div>

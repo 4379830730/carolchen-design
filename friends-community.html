@@ -184,31 +184,27 @@ body.game-open{overflow:hidden}
 .scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .scope-grid p+p{margin-top:12px}
 /* Research notes */
-.hcbench,.hcgrid.hcperson{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 30px;margin:38px 0 30px}
+.hcbench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 30px;margin:38px 0 30px}
 .hcbench{counter-reset:example}
-.hcbench>div,.hcperson>.hcitem{
+.hcbench>div{
   --tint:#e7f5ee;--accent:#117352;--sheet:#fff;
   isolation:isolate;position:relative;min-width:0;padding:32px 10px 10px;
   border-radius:20px;background:var(--sheet);box-shadow:0 1px 4px #162d2412,0 9px 24px #162d2412;
 }
-:is(.hcbench,.hcperson)>div:nth-child(2){--tint:#fff0e3;--accent:#b24c1a}
-:is(.hcbench,.hcperson)>div:nth-child(3){--tint:#eeeaff;--accent:#6644bc}
-:is(.hcbench,.hcperson)>div:nth-child(4){--tint:#e7efff;--accent:#305eb8}
-.dark :is(.hcbench,.hcperson)>div{--sheet:#292929;--tint:color-mix(in srgb,var(--accent) 18%,#191919)}
-:is(.hcbench,.hcperson)>div:before{
+.hcbench>div:nth-child(2){--tint:#fff0e3;--accent:#b24c1a}
+.hcbench>div:nth-child(3){--tint:#eeeaff;--accent:#6644bc}
+.hcbench>div:nth-child(4){--tint:#e7efff;--accent:#305eb8}
+.dark .hcbench>div{--sheet:#292929;--tint:color-mix(in srgb,var(--accent) 18%,#191919)}
+.hcbench>div:before{
   content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:21px;height:19px;border-radius:50%;
   background:radial-gradient(ellipse at 34% 22%,#fffa,transparent 35%),linear-gradient(145deg,#fff4,transparent 70%),var(--accent);
   box-shadow:inset 0 -2px 2px #0002,0 3px var(--accent),0 5px 0 -2px #0003,0 7px 0 2px var(--accent),1px 11px 7px #0003;
 }
 .note-body{background:var(--tint);border-radius:12px;padding:clamp(18px,2vw,26px);height:100%;box-sizing:border-box}
 .hcbench .note-body:before{counter-increment:example;content:counter(example,decimal-leading-zero);display:block;color:var(--accent);font-size:24px;font-weight:700;line-height:1;margin-bottom:12px;letter-spacing:-.04em}
-.hcid{display:flex;align-items:center;gap:13px;margin-bottom:14px}
-.hcid span{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;font-weight:700;color:white;background:var(--accent)}
-.hcid small{display:block;font-size:10px;letter-spacing:.09em;color:var(--accent)}
-.dark .hcbench .note-body:before,.dark .hcid small{color:color-mix(in srgb,var(--accent) 35%,white)}
-#process .hcid h4{margin:4px 0 0}
-.hcbench p:last-child,.hcperson .hcitem strong{display:block;font-size:15px;line-height:1.45;margin:14px 0 0;color:var(--forest);font-weight:700}
-@media(max-width:800px){.hcbench,.hcgrid.hcperson{grid-template-columns:1fr;gap:30px;margin-top:32px}}
+.dark .hcbench .note-body:before{color:color-mix(in srgb,var(--accent) 35%,white)}
+.hcbench p:last-child{display:block;font-size:15px;line-height:1.45;margin:14px 0 0;color:var(--forest);font-weight:700}
+@media(max-width:800px){.hcbench{grid-template-columns:1fr;gap:30px;margin-top:32px}}
 
 .hcideas .hcitem{padding:0;overflow:hidden;border:1px solid var(--line)}
 .hcideas a{display:block;background:#fffaf0}.hcideas img{width:100%;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}
@@ -410,7 +406,7 @@ body{padding-top:117px}html{scroll-padding-top:130px}
 .park-scene{margin-top:14px}.credits{gap:14px}.team{text-wrap:pretty}.case-logos{gap:18px}.case-logos img{height:33px}.case-logos img:nth-child(2){height:25px}
 }
 @media(max-width:768px){body{padding-top:73px}html{scroll-padding-top:86px}}
-@media(max-width:460px){#nav{padding-inline:4%}.nav-links{gap:8px!important}.nav-links>a,.nav-item-dropdown>a{letter-spacing:.02em!important}.theme-toggle{margin:0!important}.nav-logo{gap:3px!important;font-size:24px!important}}
+@media(max-width:460px){#nav{padding-inline:4%}.nav-links{gap:8px!important}.nav-links>a,.nav-item-dropdown>a{letter-spacing:.02em!important}.theme-toggle{margin:0!important}}
 @media(max-width:365px){.nav-links{gap:5px!important}.nav-links>a,.nav-item-dropdown>a{font-size:9px!important}}
 .updates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px;margin:44px 0}
 .updates .wide{grid-column:1/-1}
@@ -458,6 +454,36 @@ body{padding-top:117px}html{scroll-padding-top:130px}
 #reflection .stats p{margin:0}
 .reflection-grid h3{font-size:clamp(19px,1.5vw,22px);line-height:1.2}
 @media(max-width:720px){.reflection-grid{grid-template-columns:1fr;gap:28px}}
+</style><style>
+.profiles{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:18px;align-items:start;position:relative;margin:42px 0 60px;border-top:1px solid #a6aaa6}
+.profile{--drop:46px;position:relative;margin-top:var(--drop);padding:20px 14px 12px;border-radius:17px;background:var(--paper);box-shadow:0 4px 16px #13281b10;text-align:center}
+.profile:nth-child(even){--drop:68px}
+.profile:before,.profile:after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
+.profile:before{top:calc(-1 * var(--drop));height:var(--drop);width:1px;background:#a6aaa6}
+.profile:after{top:-10px;width:12px;height:14px;border:2px solid #a6aaa6;border-radius:8px 8px 3px 3px;box-shadow:0 3px #939993}
+.profile small{display:block;font-size:10px;letter-spacing:.09em}
+.profile img{display:block;width:74%;max-width:135px;height:auto;aspect-ratio:1;border-radius:50%;margin:16px auto;outline:4px solid #ffffffb3}
+#process .profile h4{margin-bottom:5px}
+.profile p.profile-role{font-size:14px;line-height:1.45;margin:0;min-height:2.9em}
+.profile details{margin-top:14px;border-top:1px solid var(--line)}
+.profile summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
+.profile summary::-webkit-details-marker{display:none}
+.profile summary:after{content:"+";font-size:19px;line-height:24px;border-radius:50%;background:var(--ink);color:var(--bg);width:24px}
+.profile details[open] summary:after{content:"−"}
+.profile details p,.profile details strong{display:block;font-size:14px;line-height:1.5;text-align:left;margin:6px 0 12px}
+.profile:first-child{--drop:32px;background:#116130;color:white;--line:#ffffff55;--ink:white;--bg:#116130;box-shadow:0 8px 20px #11613025}
+.profile:first-child :is(small,p,h4,summary,strong){color:white}
+.profile:first-child img{max-width:155px}
+@media(max-width:960px){.profiles{grid-template-columns:repeat(2,minmax(0,1fr))}.profile:nth-child(n+3){--drop:0px}.profile:nth-child(n+3):after{display:none}}
+@media(max-width:560px){.profiles{grid-template-columns:1fr;gap:16px;margin:28px 0 42px}.profile:not(:first-child){--drop:0px;display:grid;grid-template-columns:76px 1fr;gap:4px 14px;text-align:left;padding:16px 18px 6px}.profile:not(:first-child):after{display:none}.profile:not(:first-child) img{grid-area:1/1/4/2;width:100%;margin:auto}.profile:not(:first-child) details{grid-column:1/-1;margin-top:8px}.profile summary:after{text-align:center}.profile p.profile-role{min-height:0}.profile:first-child{padding:22px 20px 10px}.profile:first-child img{width:128px}}
+</style><style>
+@media(max-width:768px){
+nav:is(#main-nav,#nav){padding-inline:5vw!important}
+nav .nav-links{gap:clamp(7px,2.6vw,16px)!important}
+nav .nav-links>a,nav .nav-item-dropdown>a{font-size:clamp(10px,2.65vw,12px)!important;letter-spacing:.04em!important}
+nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
+}
+@media(max-width:365px){nav:is(#main-nav,#nav){padding-inline:3vw!important}nav .nav-links{gap:5px!important}nav .nav-logo{font-size:24px!important;gap:3px!important}}
 </style></head><body><nav id="nav" class="show">
     <a href="index.html" class="nav-logo">
       <span class="nav-rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>
@@ -538,11 +564,34 @@ body{padding-top:117px}html{scroll-padding-top:130px}
 <div class="hcitem"><small>03</small><h4>Engagement faded after events</h4><p>Staff could explain a need in person, but seasonal campaigns gave visitors few reasons to return online. We needed a way to keep everyday needs visible year-round.</p></div></div>
 <h3 class="sub">Competitive analysis</h3><p>How do organizations turn a first encounter into ongoing support? We compared five child and family organizations, five monthly giving programs and two activity-based fundraising models. Four examples shaped our thinking.</p>
 <div class="hcbench"><div><div class="note-body"><h4>UNICEF</h4><p>Tied gift amounts to examples such as nutrition and emergency supplies.</p><p>Show what a gift can provide before asking for money.</p></div></div><div><div class="note-body"><h4>SickKids</h4><p>Welcomed monthly donors and followed up with stories and updates.</p><p>Distinguish what a gift could fund from what it actually achieved.</p></div></div><div><div class="note-body"><h4>Canadian Red Cross</h4><p>Let donors change amounts or skip payments through a portal.</p><p>Give donors control without relying on staff for every change.</p></div></div><div><div class="note-body"><h4>RBC Race for the Kids</h4><p>Invited people to join an activity and bring friends into fundraising.</p><p>Offer a way to take part before making a financial commitment.</p></div></div></div>
-<h3 class="sub">Personas</h3><p>We used four personas to compare what existing supporters needed with what might bring a new monthly donor on board.</p>
-<div class="hcgrid hcperson"><div class="hcitem"><div class="note-body"><div class="hcid"><span aria-hidden="true">MH</span><div><small>Seasonal giver</small><h4>Mark Harrison</h4></div></div><p>Mark donates toys at Christmas with his family. Between drives, he rarely hears what local families need.</p><strong>Show specific needs throughout the year.</strong></div></div>
-<div class="hcitem"><div class="note-body"><div class="hcid"><span aria-hidden="true">DM</span><div><small>Local business partner</small><h4>Dave Miller</h4></div></div><p>Dave can offer counter space in his store. His staff have little time to explain two different donation routes.</p><strong>Give customers one clear next step.</strong></div></div>
-<div class="hcitem"><div class="note-body"><div class="hcid"><span aria-hidden="true">SJ</span><div><small>Corporate giving lead</small><h4>Sarah Jenkins</h4></div></div><p>Sarah needs to report what a grant achieved while protecting children’s privacy.</p><strong>Share anonymized outcomes that she can verify.</strong></div></div>
-<div class="hcitem"><div class="note-body"><div class="hcid"><span aria-hidden="true">MP</span><div><small>Potential monthly donor</small><h4>Maya Patel</h4></div></div><p>Maya manages subscriptions online. Before committing, she wants to see what a monthly gift covers and how to pause it.</p><strong>Make impact and donor controls easy to find.</strong></div></div></div>
+<h3 class="sub">Personas</h3>
+<p>We started with three existing supporter groups. For the final design, we focused on <strong>young adults</strong> like Maya who want to see what their support could fund before deciding whether to give.</p>
+<div class="profiles">
+<article class="profile">
+<small>Youth · Primary audience</small>
+<img src="case-assets/persona-maya.jpg" width="260" height="260" alt="">
+<h4>Maya Patel</h4><p class="profile-role">27 · Potential monthly donor</p>
+<details><summary>View profile</summary><p>Maya manages subscriptions online. Before committing, she wants to see what a monthly gift covers and how to pause it.</p><strong>Make impact and donor controls easy to find.</strong></details>
+</article>
+<article class="profile">
+<small>Supporter 01</small>
+<img src="case-assets/persona-mark.jpg" width="260" height="260" alt="">
+<h4>Mark Harrison</h4><p class="profile-role">37 · Seasonal giver</p>
+<details><summary>View profile</summary><p>Mark donates toys at Christmas with his family. Between drives, he rarely hears what local families need.</p><strong>Show specific needs throughout the year.</strong></details>
+</article>
+<article class="profile">
+<small>Supporter 02</small>
+<img src="case-assets/persona-dave.jpg" width="260" height="260" alt="">
+<h4>Dave Miller</h4><p class="profile-role">45 · Local business partner</p>
+<details><summary>View profile</summary><p>Dave can offer counter space in his store. His staff have little time to explain two different donation routes.</p><strong>Give customers one clear next step.</strong></details>
+</article>
+<article class="profile">
+<small>Supporter 03</small>
+<img src="case-assets/persona-sarah.jpg" width="260" height="260" alt="">
+<h4>Sarah Jenkins</h4><p class="profile-role">40 · Corporate giving lead</p>
+<details><summary>View profile</summary><p>Sarah needs to report what a grant achieved while protecting children’s privacy.</p><strong>Share anonymized outcomes that she can verify.</strong></details>
+</article>
+</div>
 <h3 class="sub">Three ways to bring the Foundation’s work to life</h3><p>How might someone discover a local need, understand what a gift could do and stay involved after a campaign ends?</p>
 <div class="hcgrid hcideas"><div class="hcitem"><a href="case-assets/concept-1.webp" target="_blank" rel="noopener"><img loading="lazy" src="case-assets/concept-1.webp" alt="Open full-size Gamified experience concept"></a><div><small>✓ Selected concept</small><h4>Gamified experience</h4><p>Visitors explore a village, discover a need and see how support could change a place. The client saw this as a distinctive way to introduce programs.</p></div></div>
 <div class="hcitem"><a href="case-assets/concept-2.webp" target="_blank" rel="noopener"><img loading="lazy" src="case-assets/concept-2.webp" alt="Open full-size Website redesign concept"></a><div><small>Concept 02</small><h4>Website redesign</h4><p>Campaign cards show current goals, progress and giving options. The client felt the team could eventually build similar features in WordPress.</p></div></div>
