@@ -125,7 +125,30 @@ svg{width:30px;height:30px;display:block;color:var(--forest)}li:first-child svg{
 .flow,.stats,.palette{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0;background:var(--paper);padding:24px;border-radius:16px}.flow li{font-weight:600;color:var(--forest)}.flow li:not(:last-child):after{content:' →';padding-left:8px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}.stats b{display:block;font-size:34px;letter-spacing:-.04em;color:var(--forest)}
 video{width:100%;border-radius:18px;background:#111;aspect-ratio:16/9}figcaption{font-size:14px;color:var(--muted);margin:12px 0 28px}
-.prototype{display:inline-flex;background:var(--forest);color:var(--bg);padding:16px 24px;font-weight:700;border-radius:40px;text-decoration:none;margin-top:20px}.prototype:hover{transform:translateY(-2px)}
+#prototype{display:flow-root}
+.play-shell{background:#103d2e;border-radius:16px;overflow:hidden;margin-top:20px;display:flex;flex-direction:column}
+.play-tools{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;flex:none}
+.play-tools button{cursor:pointer;display:flex;align-items:center;gap:8px;background:transparent;color:white;border:0;font:600 14px 'Noto Sans',sans-serif;border-radius:9px;padding:0 12px;min-height:44px}
+.play-tools button:hover,.play-tools button:focus-visible{background:#ffffff24}
+.play-tools svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+.play-shell iframe{display:block;width:100%;aspect-ratio:16/10;min-height:480px;border:0;background:#fff9eb}
+@media(max-width:700px){.play-shell iframe{height:72vh;height:72svh;min-height:400px;aspect-ratio:auto}}
+.play-shell:fullscreen,.play-shell.expanded{margin:0;border-radius:0;width:100%;height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.play-shell.expanded{position:fixed;inset:0;z-index:1000;height:100dvh}
+body.game-open{overflow:hidden}
+.play-shell:fullscreen iframe,.play-shell.expanded iframe{flex:1;min-height:0;aspect-ratio:auto}
+.design-guides details{background:#116130;border-radius:6px;overflow:hidden}
+.design-guides details+details{margin-top:8px}
+.design-guides summary{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;cursor:pointer;color:white;font:700 clamp(17px,1.65vw,23px)/1.3 'Noto Sans',sans-serif;list-style:none}
+.design-guides summary::-webkit-details-marker{display:none}
+.design-guides summary:hover,.design-guides details[open] summary{background:#0b5028}
+.design-guides summary:focus-visible{outline:2px solid #ffd78a;outline-offset:-5px}
+.design-guides summary:after{content:"";border:8px solid transparent;border-top:9px solid currentColor;border-bottom:0}
+.design-guides details[open] summary:after{transform:rotate(180deg)}
+.design-guides a{display:block;overflow:hidden;cursor:zoom-in;background:#f7efe1}
+.design-guides img{width:100%;height:auto;margin-top:-16.666667%}
+@media(min-width:1261px) and (max-width:1450px){.side-nav a[href="#prototype"]{max-width:90px;text-align:right;line-height:1.45}}
+
 .palette span{flex:1;min-width:120px;padding:32px 14px 12px;border-radius:12px;font-weight:600}.palette strong{font:700 26px 'Noto Sans',sans-serif;flex:1}
 @media(max-width:1260px){main{width:86%}}
 @media(max-width:900px){.people{grid-template-columns:1fr 1fr}}
@@ -435,7 +458,7 @@ body{padding-top:117px}html{scroll-padding-top:130px}
   </div>
 </header>
 <div class="index"><img src="case-assets/bear.jpg" alt="Information Bear"><div><a href="#overview"><small>01</small>Project overview</a><a href="#role"><small>02</small>My role</a><a href="#process"><small>03</small>Human-centred design process</a><a href="#iterations"><small>04</small>Design iteration & evolution</a><a href="#solution"><small>05</small>Final solution</a><a href="#reflection"><small>06</small>Outcomes & reflection</a></div></div>
-<aside class="side-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#role">My role</a><a href="#process">Research</a><a href="#iterations">Iterations</a><a href="#solution">Solution</a><a href="#reflection">Reflection</a></aside>
+<aside class="side-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#role">My role</a><a href="#process">Research</a><a href="#iterations">Iterations</a><a href="#solution">Solution</a><a href="#prototype">Play Prototype</a><a href="#reflection">Reflection</a></aside>
 <section id="overview"><small>01 / Overview</small><h2>Project overview</h2>
 <div class="pair"><div><h3>The problem</h3><p>At events, a conversation can explain why a family might need help. Online, a first-time donor could encounter two donation forms before understanding how the Foundation differs from the agency it supports.</p></div>
 <div><h3>The opportunity</h3><p>We wanted young adults to be able to explore a specific need before deciding whether to give. Could a short game offer some of the context people get in person and a reason to come back?</p></div></div>
@@ -537,13 +560,26 @@ body{padding-top:117px}html{scroll-padding-top:130px}
 <div class="stats"><p><b>83%</b>of tasks were completed across six sessions, or 30 of 36 attempts.</p><p><b>4.0 / 5</b>for mission and navigation. Players recognized all four areas the Foundation funds.</p><p><b>3.2 / 5</b>for engagement. Players felt that two minutes was too long for a minigame.</p></div>
 <p>Two participants accounted for 18 of the 21 errors. Only three of six players demonstrated both donation routes.</p></div>
 </article></section><section id="solution"><small>05 / V4</small><h2>Final solution</h2><figure class="hero-video"><video controls playsinline preload="metadata" aria-label="Friends Community team project video"><source src="Friends%20Community%20movie%20-%20G6.mp4" type="video/mp4"><a href="Friends%20Community%20movie%20-%20G6.mp4">Download project video</a></video><figcaption>Project film by Earthy Tones · Group 6</figcaption></figure>
-<p>Try the Essentials area. Pack a care kit, then ask the Information Bear why those everyday items matter. Your Passport records the quest. Bear Leafs can be spent on an outfit, while real donations go through a separate CanadaHelps link.</p>
-<a class="prototype" href="https://friends-community-v3.vercel.app/art" target="_blank" rel="noopener">Play Friends Community ↗</a>
-<h3 class="sub">Final refinements</h3>
-<p>We prioritized clearer store and donation prompts and keeping the game open when players followed external links. We shortened the minigame time limit, refined the design system and adapted the layout for mobile screens. We also added sound effects and music and worked on how players could share the experience.</p>
-<figure class="example"><img loading="lazy" src="case-assets/shop.webp" alt="Boutique Bear offers the player a choice to enter the store or return later"><figcaption>The Boutique Bear now asks before opening the store. Players can choose “Let’s look!” or “Maybe later”.</figcaption></figure>
-<h3 class="sub">Design system</h3><p>I used Noto Sans for dialogue, labels and instructions. A solid green button moves the story forward. A green outline gives players a quieter way to skip or defer a choice on either desktop or mobile.</p>
-<div class="palette"><strong>Noto Sans</strong><span style="background:#1A8344;color:white">#1A8344</span><span style="background:#FFF9EB;color:#182317">#FFF9EB</span><span style="background:#CFA874;color:#182317">#CFA874</span></div></section>
+<div id="prototype">
+<h3 class="sub">Play Prototype</h3>
+<p>Explore as a guest. Start in Essentials, pack a care kit and ask the Information Bear how these supplies help families.</p>
+<div class="play-shell">
+<div class="play-tools">
+<button type="button" id="game-reset" title="Restart this demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button type="button" id="game-full" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Fullscreen</span></button>
+</div>
+<iframe title="Friends Community playable prototype" src="https://friends-community-v3.vercel.app/art?v3-review=onboarding" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+</div>
+</div>
+<div class="design-guides">
+<h3 class="sub">Design system</h3>
+<details><summary>Color</summary>
+<a href="case-assets/system-color.jpg" target="_blank" rel="noopener" aria-label="View full-size Color guide in a new tab"><img loading="lazy" src="case-assets/system-color.jpg" width="1440" height="1710" alt="Forest, Honey, Cream, Earth and Mint palettes, status colours and opacity scales"></a></details>
+<details><summary>Typography</summary>
+<a href="case-assets/system-typography.jpg" target="_blank" rel="noopener" aria-label="View full-size Typography guide in a new tab"><img loading="lazy" src="case-assets/system-typography.jpg" width="1440" height="1920" alt="Noto Sans type scale with weights, sizes and line heights for headings, body text and buttons"></a></details>
+<details><summary>Icons</summary>
+<a href="case-assets/system-icon.jpg" target="_blank" rel="noopener" aria-label="View full-size Icons guide in a new tab"><img loading="lazy" src="case-assets/system-icon.jpg" width="1440" height="1830" alt="Navigation, controls, people, weather, giving, accessibility and time icons"></a></details>
+</div></section>
 <section id="reflection"><small>06 / Reflection</small><h2>Outcomes & reflection</h2><h3>What did players take away?</h3>
 <div class="stats"><p><b>6 of 8</b>recalled concrete examples of everyday support in the first V3 round.</p><p><b>3 of 6</b>could demonstrate both donation paths in the second round.</p><p><b>14 of 21</b>recorded errors in the second round occurred in Essentials and Skills Development.</p></div>
 <div class="pair"><div><h3>What I learned</h3><p>One player read “Skills Development” as a place to improve their bear’s abilities. I had been using the Foundation’s language inside a game that gave those words a second meaning. In future tests, I’ll ask players what they expect a label to do before I watch where they click.</p></div>
@@ -574,4 +610,29 @@ function track(){
  links.forEach(a=>{const on=a.hash.slice(1)===active?.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track()
+</script><script>
+(()=>{
+ const shell=document.querySelector('.play-shell'),full=document.querySelector('#game-full');
+ document.querySelector('#game-reset').addEventListener('click',()=>{
+   const frame=shell.querySelector('iframe'),fresh=frame.cloneNode(false);
+   fresh.loading='eager';
+   frame.replaceWith(fresh);
+ });
+ function syncFull(){
+   const expanded=shell.classList.contains('expanded'),active=expanded||document.fullscreenElement===shell;
+   document.body.classList.toggle('game-open',expanded);
+   full.setAttribute('aria-pressed',String(active));
+   full.querySelector('span').textContent=active?'Exit fullscreen':'Fullscreen';
+ }
+ full.addEventListener('click',async()=>{
+   if(document.fullscreenElement===shell){await document.exitFullscreen();return}
+   if(!shell.classList.contains('expanded')&&shell.requestFullscreen){
+     try{await shell.requestFullscreen();return}catch{}
+   }
+   shell.classList.toggle('expanded');syncFull();
+ });
+ document.addEventListener('fullscreenchange',syncFull);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){shell.classList.remove('expanded');syncFull()}});
+ document.querySelectorAll('.design-guides details').forEach(el=>el.addEventListener('toggle',track));
+})();
 </script></body></html>
