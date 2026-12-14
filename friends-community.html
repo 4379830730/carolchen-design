@@ -3,27 +3,199 @@
 <title>Friends Community — Carol Chen</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Jersey+10&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Noto+Sans:wght@400;600;700&family=Jersey+10&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
-:root{--bg:#f1f1f1;--ink:#111;--muted:#595959;--line:#ddd;--pink:#f14f9b}html.dark{--bg:#111;--ink:#fff;--muted:#c9c9c9;--line:#333}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif}nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:32px 8vw;border-bottom:1px solid var(--line)}a{color:inherit}.logo{display:flex;align-items:center;gap:10px;color:var(--pink);font:36px/1 'Jersey 10',sans-serif;text-decoration:none}.rabbit{position:relative;width:26px;height:26px;overflow:hidden}.rabbit img{position:absolute;width:165%;height:165%;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated}.links{display:flex;align-items:center;gap:28px}.links a{font-size:12px;letter-spacing:.12em;font-weight:700;text-decoration:none;text-transform:uppercase}.links a:hover{text-decoration:underline}.theme{border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}main{max-width:1120px;margin:auto;padding:90px 8vw 150px}.back{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none}.back:hover{text-decoration:underline}.label{margin-top:72px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}h1{font:clamp(56px,9vw,100px)/.9 'Jersey 10',sans-serif;color:var(--pink);margin:20px 0 35px}.placeholder{border-top:1px solid var(--line);padding-top:32px;color:var(--muted);font-size:16px;line-height:1.6}@media(max-width:600px){nav{padding:20px 6vw}.logo{font-size:28px}.links{gap:12px}.links a{font-size:10px}.theme{font-size:17px}main{padding:55px 6vw 100px}.label{margin-top:55px}}
+:root{--bg:#fff;--ink:#111;--muted:#595959;--line:#ddd;--pink:#f14f9b}html.dark{--bg:#111;--ink:#fff;--muted:#c9c9c9;--line:#333}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif}nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 8vw;border-bottom:1px solid var(--line)}a{color:inherit}.logo{display:flex;align-items:center;gap:10px;color:var(--pink);font:36px/1 'Jersey 10',sans-serif;text-decoration:none}.rabbit{position:relative;width:26px;height:26px;overflow:hidden}.rabbit img{position:absolute;width:165%;height:165%;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated}.links{display:flex;align-items:center;gap:28px}.links a{font-size:12px;letter-spacing:.12em;font-weight:700;text-decoration:none;text-transform:uppercase}.links a:hover{text-decoration:underline}.theme{border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+:root{--accent:var(--pink);--black:var(--ink);--gray:#737373;--paper:#f6f4f1;--forest:#195840}
+.dark{--paper:#202020;--gray:#aaa;--forest:#92d5ae}
+.side-nav {
+      position: fixed;
+      top: 50%;
+      right: 3vw; 
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 90;
+      align-items: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .side-nav.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    @media (max-width: 1260px) {
+      .side-nav { display: none !important; }
+    }
+    .side-nav a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
+      position: relative;
+    }
+    .side-nav a::after {
+      content: '';
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 4px;
+      background: var(--black);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .side-nav a:hover, .side-nav a.active {
+      color: var(--black);
+      transform: translateX(-10px);
+    }
+    .side-nav a.active::after {
+      opacity: 1;
+    }
+footer {
+      background: var(--accent); /* 品牌粉色背景 */
+      color: #ffffff; 
+      padding: 80px 10vw 56px;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 18px;
+    }
+    .ft-label { font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.9); }
+    .ft-title { font-size: clamp(32px, 5vw, 54px); font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; color: #ffffff;}
+    
+    .ft-contact { display: flex; gap: 16px; margin-top: 4px; }
+    .ft-icon-btn {
+      width: 48px; height: 48px; /* 修改：统一成 48px */
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15); 
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; cursor:pointer;
+      transition: transform .2s, background-color .3s, border-color .3s;
+    }
+    .ft-icon-btn img {
+      width: 24px; height: 24px; /* 修改：跟随外框等比例缩小 */
+      object-fit: contain;
+      filter: brightness(0) invert(1); 
+      transition: filter .3s;
+    }
+    .ft-icon-btn:hover {
+      transform: scale(0.92);
+      background-color: #ffffff; 
+      border-color: #ffffff;
+    }
+    .ft-icon-btn:hover img {
+      filter: brightness(0); 
+    }
 
-html{scroll-behavior:smooth}main{max-width:1340px;padding-top:52px}.label{margin-top:52px}.hero-video{margin:0 0 64px}.hero-video video{display:block;width:100%;aspect-ratio:16/9;background:#171717;border-radius:14px}.hero-video figcaption,.image-slot figcaption{color:var(--muted);font-size:.85rem;margin-top:10px}.case-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(28px,6vw,88px);align-items:start}.case-toc{position:sticky;top:32px;grid-column:2;grid-row:1;padding-left:18px;border-left:1px solid var(--line)}.case-toc strong{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em}.case-toc a{display:block;margin-top:14px;color:var(--muted);font-size:.9rem;text-decoration:none}.case-toc a:hover,.case-toc a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}.case-copy{grid-column:1;grid-row:1;min-width:0}.case-copy section{border-top:1px solid var(--line);padding:30px 0 54px;scroll-margin-top:22px}.case-copy h2{font-size:clamp(27px,4vw,41px);line-height:1.05;margin:0 0 20px}.case-copy p,.case-copy li{font-size:1.07rem;line-height:1.65}.case-copy li+li{margin-top:8px}.facts,.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:18px}.facts div,.comparison div{padding:15px;border:1px solid var(--line);border-radius:10px}.facts dt{font-weight:800}.facts dd{margin:6px 0 0}.comparison h3{margin:0}.image-slot{margin:24px 0 0}.image-slot div{aspect-ratio:16/8;border:1px dashed var(--muted);border-radius:12px;background:color-mix(in srgb,var(--pink) 7%,var(--bg))}.prototype{display:inline-block;padding:12px 16px;border:1px solid var(--line);border-radius:8px;font-weight:700}.prototype:hover{border-color:var(--pink)}@media(max-width:800px){.case-layout{display:flex;flex-direction:column;gap:30px}.case-toc{position:static}.case-copy,.case-toc{width:100%}.hero-video{margin-bottom:32px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .ft-line { width: 100%; height: 1px; background: rgba(255, 255, 255, 0.3); margin-top: 20px; transition: background 0.5s; }
+    .ft-copy { font-size: 11px; color: rgba(255, 255, 255, 0.9); letter-spacing: .08em; transition: color 0.5s; }
 
-.case-page{--green:#0b411e;--soft:#fff9eb;background:#fff;color:#111;max-width:1280px;padding:0 0 100px}.case-hero{display:grid;grid-template-columns:44% 56%;align-items:start;padding-top:clamp(50px,7vw,94px);min-height:570px}.case-intro{padding:42px 24px 0 9.9vw}.case-title{border-left:10px solid #1a8344;padding-left:20px;margin-left:-30px;margin-bottom:clamp(28px,6vw,82px);color:var(--green)}.case-title h1{font:700 clamp(30px,3.15vw,42px)/1.1 'Bricolage Grotesque',sans-serif;color:inherit;letter-spacing:-.02em;margin:0 0 10px}.case-title p{font-size:clamp(18px,2vw,25px);font-weight:700;line-height:1.15;margin:0}.case-intro>p{font-size:15px;line-height:1.65;margin:0 0 48px}.case-intro .case-team{font-size:12px;color:var(--green)}.case-art img{display:block}.case-logos{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 16px 28px}.case-logos img{width:65px;height:66px;object-fit:contain}.case-logos img:nth-child(2){width:110px}.case-map{width:100%;height:auto}.case-index{border:0;margin:55px auto 70px;max-width:730px;padding:0 24px;justify-content:center;gap:clamp(25px,8vw,112px)}.case-index img{width:clamp(120px,18vw,255px);height:auto}.case-index a{display:block;font-weight:700;font-size:clamp(15px,1.6vw,20px);text-decoration:none;color:var(--green);margin:12px 0}.case-index a:hover{text-decoration:underline}.case-page .case-layout{display:block;padding:0 5.2%}.case-page .case-toc{display:none}.case-page .case-copy section{border:0;padding:0 3% 84px;scroll-margin-top:25px}.case-page .case-copy h2{position:relative;color:var(--green);margin-bottom:48px}.case-page h2::before{content:'';position:absolute;width:24px;height:10px;left:-39px;top:.42em;background:#116130;border-radius:8px}.case-page .case-copy h3{color:var(--green);font-size:21px;margin:38px 0 14px}.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:14%;margin-bottom:70px}.overview-grid h3{margin-top:0!important}.stakeholders{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:0;margin:24px -16px 80px;list-style:none}.case-copy .stakeholders li{display:flex;align-items:end;justify-content:center;text-align:center;background:#d9d9d9;min-height:170px;margin:0;padding:12px 5px;font-size:15px}.timeline{margin:0 -20px 20px;aspect-ratio:3.2;overflow:hidden;background:var(--soft);position:relative}.timeline img{display:block;width:100%;height:auto}.case-page .hero-video{margin:0 0 28px}.case-page .prototype{background:#116130;color:#fff;text-decoration:none;padding:14px 20px}.case-page .image-slot div{background:#f7f4eb;border-color:#8b9386}.case-page .image-slot figcaption,.case-page .hero-video figcaption{color:#505951}html.dark .case-page{background:#111;color:#f1f1f1;--green:#b8e0bf}html.dark .case-page .stakeholders li{color:#111}html.dark .case-page figcaption{color:#ccc}@media(min-width:1450px){.case-intro{padding-left:125px}.case-page .case-toc{display:block;position:fixed;top:30%;right:12px;width:126px;background:var(--bg)}}@media(max-width:760px){.case-hero{grid-template-columns:1fr;min-height:0;padding-top:26px}.case-intro{padding:12px 7vw 0}.case-title{margin-left:0;border-width:6px;padding-left:13px}.case-intro>p{margin-bottom:18px}.case-art{padding:12px 0 0}.case-index{margin:24px auto 45px}.case-index img{width:100px}.case-page .case-layout{padding:0 7vw}.case-page .case-copy section{padding-bottom:55px}.case-page .case-copy h2{margin-bottom:25px}.case-page h2::before{left:-18px;width:10px;height:6px}.overview-grid{grid-template-columns:1fr;gap:16px;margin-bottom:24px}.stakeholders{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 30px}.case-copy .stakeholders li{min-height:65px;align-items:center}.timeline{margin:0;aspect-ratio:3.2}.timeline img{position:static;height:auto;object-fit:contain}}
-</style></head><body><nav aria-label="Main navigation"><a class="logo" href="index.html"><span class="rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>Carol.</a><div class="links"><a href="index.html#projects">Work</a><a href="about.html">About</a><a href="resume.html">Resume</a><button class="theme" type="button" aria-label="Toggle light or dark theme" aria-pressed="false">◐</button></div></nav><main class="case-page"><header class="case-hero"><div class="case-intro"><div class="case-title"><h1>Friends Community</h1><p>Child and Family Services of Grand Erie Foundation</p></div><p>Friends Community is a gamified web experience for the Child and Family Services of Grand Erie Foundation. Users create a Bear Friend, explore a virtual community and play mini-games to learn about local needs and discover ways to help.</p><p class="case-team"><strong>Team 6 – Earthy Tones</strong><br>Chen, Carol / Jorge Garcia / Gogate, Swarali / Lin, Evelyn / Zhou, Aileen</p></div><div class="case-art"><div class="case-logos"><img class="" src="case-assets/foundation.jpg" alt="Child and Family Services of Grand Erie Foundation"><img class="" src="case-assets/laurier.jpg" alt="Wilfrid Laurier University"><img class="" src="case-assets/earthy.jpg" alt="Earthy Tones"></div><img class="case-map" src="case-assets/map.jpg" alt="Illustrated Friends Community park and its four areas"></div></header><nav class="case-index" aria-label="Case study contents"><img class="" src="case-assets/bear.jpg" alt="Friends Community Information Bear"><div><a href="#overview">Project overview</a>
-<a href="#role">My role</a>
-<a href="#process">Human-Centred Design Process</a>
-<a href="#iterations">Design iteration & evolution</a>
-<a href="#solution">Final Solution</a>
-<a href="#reflection">Outcomes & reflection</a></div></nav><div class="case-layout"><aside class="case-toc" aria-label="On this page"><strong>On this page</strong><a href="#overview">Project overview</a>
-<a href="#role">My role</a>
-<a href="#process">Human-Centred Design Process</a>
-<a href="#iterations">Design iteration & evolution</a>
-<a href="#solution">Final Solution</a>
-<a href="#reflection">Outcomes & reflection</a></aside><article class="case-copy"><section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">Project overview</h2><div class="overview-grid"><div><h3>The Problem</h3><p>The Child and Family Services of Grand Erie Foundation supports local children and families. Young people who want to help may be unfamiliar with its programs and how their support makes a difference.</p></div><div><h3>Opportunity</h3><p>We explored how a gamified experience could help young people discover the Foundation’s work and find ways to get involved.</p></div></div><h3>Stakeholders</h3><ul class="stakeholders"><li>CFSGE Foundation</li><li>Our Team & Professor</li><li>Donors</li><li>Partner Businesses</li><li>Volunteers</li><li>Government</li><li>CFSGE Agency</li></ul><h3>Project duration</h3><figure class="timeline"><img class="" src="case-assets/timeline.jpg" alt="Timeline from secondary research in September through the final iteration in November"></figure></section>
-<section id="role" aria-labelledby="role-title"><h2 id="role-title">My role</h2><p>I conducted an early user interview, contributed to secondary research and ideation, and helped turn findings into an affinity map and personas. I created wireframes and a mood board, wrote the V1 usability testing facilitator guide, moderated two V1 sessions and one V2 session, and analyzed the V3 findings.</p><p>In the prototype, I helped shape the layout and designed the backstories and dialogue that introduce players to the community and the Foundation’s work. I designed the visual design system and created the one-page product briefs used to introduce Friends Community.</p></section>
-<section id="process" aria-labelledby="process-title"><h2 id="process-title">Human-Centred Design Process</h2><h3>Secondary research &amp; primary research</h3><p>We reviewed existing research and comparable experiences and interviewed potential users. I helped organize the findings into an affinity map and personas to connect the research with design decisions.</p><figure class="image-slot"><div aria-hidden="true"></div><figcaption>Research synthesis · Affinity map and personas</figcaption></figure><h3>Ideation</h3><p>We explored how a virtual community could make the Foundation’s programs easier to discover. A mood board and early concepts gave us ways to compare visual directions and interaction ideas.</p><figure class="image-slot"><div aria-hidden="true"></div><figcaption>Ideation · Mood board and early concepts</figcaption></figure></section>
-<section id="iterations" aria-labelledby="iterations-title"><h2 id="iterations-title">Design iteration & evolution</h2><h3>Wireframe &amp; user flow</h3><p>We mapped how players would move through the experience, from arriving on the map to learning about local needs.</p><figure class="image-slot"><div aria-hidden="true"></div><figcaption>Wireframe and user flow</figcaption></figure><h3>V1</h3><p>I prepared the facilitator guide and moderated two usability sessions on the early experience.</p><figure class="image-slot"><div aria-hidden="true"></div><figcaption>V1 prototype and testing</figcaption></figure><h3>V2</h3><p>I moderated a usability session as the team refined navigation and interactions.</p><figure class="image-slot"><div aria-hidden="true"></div><figcaption>V2 prototype and testing</figcaption></figure><h3>V3</h3><p>I analyzed usability findings from the game-based prototype, looking at how players followed prompts and found the next step.</p><figure class="image-slot"><div aria-hidden="true"></div><figcaption>V3 prototype and findings</figcaption></figure></section>
-<section id="solution" aria-labelledby="solution-title"><h2 id="solution-title">Final Solution</h2><figure class="hero-video"><video controls playsinline preload="metadata" aria-label="Friends Community team project video"><source src="Friends%20Community%20movie%20-%20G6.mp4" type="video/mp4"><a href="Friends%20Community%20movie%20-%20G6.mp4">Download project video</a></video><figcaption>Project film by Earthy Tones · Group 6</figcaption></figure><p>Players create a Bear Friend, explore a virtual community and play minigames to learn about local needs and discover ways to help.</p><a class="prototype" href="https://friends-community-v3.vercel.app/art" target="_blank" rel="noopener">Play Friends Community ↗</a><h3>Design System</h3><p>I designed the colour, typography and component foundations to keep the game’s interface consistent across screens.</p><figure class="image-slot"><div aria-hidden="true"></div><figcaption>Design system · Colour, typography and components</figcaption></figure></section>
-<section id="reflection" aria-labelledby="reflection-title"><h2 id="reflection-title">Outcomes & reflection</h2><p>I learned that dialogue can be part of navigation. A character’s placement, the timing of a prompt and the wording of the next step all affect whether a player knows where to go. The prototype let us evaluate those interactions. Long-term engagement and repeat donations were outside the scope of our testing.</p></section></article></div></main><script>const b=document.querySelector('.theme');function sync(){b.setAttribute('aria-pressed',document.documentElement.classList.contains('dark'))}sync();b.addEventListener('click',()=>{document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light')}catch(e){}sync()})</script><script>const chapterLinks = new Map(Array.from(document.querySelectorAll('.case-toc a'), link => [link.hash.slice(1), link]));const chapters = Array.from(document.querySelectorAll('.case-copy section'));function updateChapter(){const active = chapters.filter(section => section.getBoundingClientRect().top <= 160).pop();for(const [id,link] of chapterLinks){if(id===active?.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}}window.addEventListener('scroll',updateChapter,{passive:true});updateChapter();</script></body></html>
+    
+html{scroll-behavior:smooth}main{width:min(74%,1080px);margin:auto}
+header,.pair,.story,.index{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+header{grid-template-columns:44% 53%;gap:3%;padding:7vw 0 5vw}
+h1,h2,h3,p,figure,ul,ol{margin:0}h1,h2,h3{line-height:1.05;letter-spacing:-.045em}
+h1{font-size:clamp(52px,6.2vw,94px);line-height:.94;margin:18px 0 26px}
+h2{font-size:clamp(36px,4vw,60px);margin:14px 0 40px}h3{font-size:clamp(23px,2vw,30px);margin-bottom:14px}
+p,li{font-size:clamp(16px,1.23vw,18px);line-height:1.6;color:var(--muted);text-wrap:pretty}
+p+p{margin-top:16px}small,.tag,dt{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:var(--forest)}
+img,video{display:block;max-width:100%}.case-logos{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:24px}.case-logos img{height:48px;max-width:38%;object-fit:contain}
+.case-art,.index img{background:white;border-radius:22px;overflow:hidden}.case-map{width:100%}
+.team{margin-top:26px;font-size:14px}.index{background:var(--paper);border-radius:22px;padding:32px 7%;grid-template-columns:32% 63%}.index img{max-height:260px;justify-self:center;mix-blend-mode:multiply}.dark .index img{mix-blend-mode:normal}
+.index a{display:flex;align-items:center;gap:16px;font-size:clamp(16px,1.4vw,21px);font-weight:600;text-decoration:none;padding:11px 0}.index a+a{border-top:1px solid var(--line)}.index a:after{content:'↘';margin-left:auto}.index a:hover{color:var(--pink)}
+section{padding:clamp(58px,7vw,106px) 0;border-bottom:1px solid var(--line)}
+.pair{align-items:start;gap:36px}.sub{margin:54px 0 22px}
+ul,ol{padding:0;list-style:none}.people{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.people li{padding:24px 20px;border-radius:18px;background:var(--paper);font-size:15px}
+.people li:first-child{grid-column:span 2;background:#174f3a;color:#fff}
+.people b{display:block;color:var(--ink);font-size:18px;line-height:1.2;margin:24px 0 8px}.people li:first-child b{color:white}
+svg{width:30px;height:30px;display:block;color:var(--forest)}li:first-child svg{color:#f8d78a}
+.time{display:grid;grid-template-columns:repeat(3,1fr);row-gap:32px;padding-top:12px}.time li{border-top:1px solid var(--line);position:relative;padding:20px 15px 0 0;font-size:15px}
+.time li:before{content:'';position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--forest)}.time li:last-child:before{background:var(--pink)}
+.time b,.story b{display:block;color:var(--ink);font-size:19px}
+.story{grid-template-columns:30% 65%;align-items:start;padding:32px 0;border-top:1px solid var(--line)}.story h3{margin-top:10px}
+.flow,.stats,.palette{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0;background:var(--paper);padding:24px;border-radius:16px}.flow li{font-weight:600;color:var(--forest)}.flow li:not(:last-child):after{content:' →';padding-left:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}.stats b{display:block;font-size:40px;letter-spacing:-.04em;color:var(--forest)}
+video{width:100%;border-radius:18px;background:#111;aspect-ratio:16/9}figcaption{font-size:14px;color:var(--muted);margin:12px 0 28px}
+.prototype{display:inline-flex;background:var(--forest);color:var(--bg);padding:16px 24px;font-weight:700;border-radius:40px;text-decoration:none;margin-top:20px}.prototype:hover{transform:translateY(-2px)}
+.palette span{flex:1;min-width:120px;padding:32px 14px 12px;border-radius:12px;font-weight:600}.palette strong{font:700 26px 'Noto Sans',sans-serif;flex:1}
+@media(max-width:1260px){main{width:86%}}
+@media(max-width:900px){.people{grid-template-columns:1fr 1fr}header{grid-template-columns:1fr;gap:30px}.case-art{max-width:570px;margin:auto}}
+@media(max-width:680px){nav{padding:16px 5%;gap:6px}.logo{font-size:26px;gap:4px}.links{gap:10px}.links a{font-size:10px;letter-spacing:.05em}.theme{padding:0}main{width:89%}header{padding:48px 0 30px}.index,.story,.pair,.stats,.time{grid-template-columns:1fr;gap:16px}.index img{display:none}.index{padding:16px 20px}.index a{gap:9px}.time{gap:0}.time li{border:0;border-left:1px solid var(--line);padding:0 0 22px 22px;margin-left:6px}.time li:before{left:-6px;top:7px}.people li{padding:18px 14px;font-size:14px}.people b{font-size:16px}.case-logos img{height:36px}.story h3{margin-bottom:0}.flow{display:block}.flow li:not(:last-child):after{content:' ↓'}.palette{padding:12px}.palette strong{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><nav aria-label="Main navigation"><a class="logo" href="index.html"><span class="rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>Carol.</a><div class="links"><a href="index.html#projects">Work</a><a href="about.html">About</a><a href="resume.html">Resume</a><button class="theme" type="button" aria-label="Toggle light or dark theme" aria-pressed="false">◐</button></div></nav>
+<main><header><div><small>UX design · Laurier UX695</small><h1>Friends Community</h1>
+<p>What does a care kit have to do with giving? In Friends Community, players pack one alongside a Bear Friend and discover how the Child and Family Services of Grand Erie Foundation supports local families.</p>
+<p class="team"><b>Team 6 · Earthy Tones</b><br>Carol Chen, Jorge Garcia, Swarali Gogate, Evelyn Lin and Aileen Zhou</p></div>
+<div class="case-art"><div class="case-logos"><img class="" src="case-assets/foundation.jpg" alt="Child and Family Services of Grand Erie Foundation"><img class="" src="case-assets/laurier.jpg" alt="Wilfrid Laurier University"><img class="" src="case-assets/earthy.jpg" alt="Earthy Tones"></div><img class="case-map" src="case-assets/map.jpg" alt="Illustrated Friends Community park and its four areas"></div></header>
+<div class="index"><img src="case-assets/bear.jpg" alt="Information Bear"><div><a href="#overview"><small>01</small>Project overview</a><a href="#role"><small>02</small>My role</a><a href="#process"><small>03</small>Human-centred design process</a><a href="#iterations"><small>04</small>Design iteration & evolution</a><a href="#solution"><small>05</small>Final solution</a><a href="#reflection"><small>06</small>Outcomes & reflection</a></div></div>
+<aside class="side-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#role">My role</a><a href="#process">Research</a><a href="#iterations">Iterations</a><a href="#solution">Solution</a><a href="#reflection">Reflection</a></aside>
+<section id="overview"><small>01 / Overview</small><h2>Project overview</h2>
+<div class="pair"><div><h3>The problem</h3><p>At events, a conversation can explain why a family might need help. Online, a first-time donor could encounter two donation forms before understanding how the Foundation differs from the agency it supports.</p></div>
+<div><h3>The opportunity</h3><p>We wanted young adults to be able to explore a specific need before deciding whether to give. Could a short game offer some of the context people get in person and a reason to come back?</p></div></div>
+<h3 class="sub">Stakeholders</h3><ul class="people"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 14 2 8a5 5 0 0 1 10-2A5 5 0 0 1 22 8Q22 14 12 21Z"/></svg><b>CFSGE Foundation</b>Our client. The Foundation raises funds and explains how community support reaches local families.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7C1 7 7-3 12 7C23 7 17-3 12 7"/></svg><b>Donors</b>Decide whether to give and what to support.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M1 21a7 7 0 0 1 14 0M16 5a4 4 0 0 1 0 8M17 15q5 0 6 6"/></svg><b>Volunteers</b>Connect people to local campaigns and events.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7"/></svg><b>CFSGE Agency</b>Works directly with children and families.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v11h18V10M2 10l3-7h14l3 7Q20 14 17 10Q14 14 12 10Q9 14 7 10Q4 14 2 10M9 21v-6h6v6"/></svg><b>Business partners</b>Support campaigns through local partnerships.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-6 10 6H2M5 11v7M12 11v7M19 11v7M2 21h20"/></svg><b>Government</b>Sets the funding context for public services.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9l11-6 11 6-11 6zM6 12v6q6 5 12 0v-6M22 10v8"/></svg><b>Team & professor</b>Designed, tested and critiqued the prototype.</li></ul>
+<h3 class="sub">Project timeline</h3><ol class="time"><li><small>Sep 15 – Oct 5</small><b>Research</b>Giving habits and barriers</li>
+<li><small>Oct 6 – 26</small><b>Ideation</b>Concepts and user journeys</li>
+<li><small>Nov 2 – 9</small><b>V1 · Low fidelity</b>Contextual inquiry</li>
+<li><small>Nov 9 – 15</small><b>V2 · Mid fidelity</b>User, client and expert feedback</li>
+<li><small>Nov 15 – 22</small><b>V3 · High fidelity</b>Usability testing and player experience</li>
+<li><small>Nov 22 – 30</small><b>Final iteration</b>Refinement and follow-up testing</li></ol></section>
+<section id="role"><small>02 / My role</small><h2>My role</h2><div class="pair"><div><h3>Research & testing</h3><p>I conducted one early interview, contributed to secondary research and ideation, and helped organize our affinity map and personas. I wrote the V1 facilitator guide, moderated two V1 sessions and one V2 session, and analyzed V3 findings.</p></div>
+<div><h3>Interaction & visual design</h3><p>I created wireframes and a mood board, helped shape the prototype layout and wrote the backstories and dialogue for the bears. I designed the desktop and mobile design system and created all the one-page product briefs to introduce Friends Community to people outside the team.</p></div></div></section><section id="process"><small>03 / Research</small><h2>Human-centred design process</h2><div class="story"><div><small>Secondary research</small><h3>What brings people back?</h3></div><div><p>Our review of campaigns and donation pages showed that giving clustered around seasonal events. A specific activity gave people a reason to contribute, but once the event ended, the website offered few reasons to return.</p><p>We compared how other organizations showed impact while protecting families’ privacy. Describing what support makes possible gave us a way to tell a story without identifying a child.</p></div></div>
+<div class="story"><div><small>Primary research</small><h3>What gets lost online?</h3></div><div><p>I interviewed one potential user and helped synthesize our team’s research into an affinity map and personas. We also studied the Foundation’s account of how staff introduce programs at in-person events.</p><p>Two questions shaped our first-time donor journey. What does the Foundation pay for? How will I know what my contribution does? We decided to explain a program before asking someone to choose how to support it.</p></div></div>
+<div class="story"><div><small>Ideation</small><h3>Start with an ordinary object</h3></div><div><p>We explored a park where visitors could choose an object, place it on a map and see it appear after a simulated donation. A toothbrush was easier to picture than a broad category like “Essentials.”</p><p>The idea also raised a design question. If an object appeared on screen, would a visitor assume a real item had already reached a family? We needed to distinguish symbolic feedback from verified impact.</p></div></div>
+</section><section id="iterations"><small>04 / Iterations</small><h2>Design iteration & evolution</h2><h3>Wireframe & user flow</h3><p>Our first wireframes followed a donor from the park to a simulated checkout. Placing an object was the central interaction.</p><ol class="flow"><li>Explore the park</li><li>Choose an area</li><li>Read a story</li><li>Place an item</li><li>Simulate a gift</li><li>See it activate</li></ol><div class="story"><div><small>V1 · Low fidelity</small><h3>An easy rating hid a missed step</h3></div><div><p>Three of four participants completed the task. One rated it 6 out of 7 for ease and still failed to finish. Ratings for how meaningful the experience felt ranged from 1 to 7.</p><p>I wrote the facilitator guide and moderated two sessions. When we reviewed the results, the gap between ratings and behaviour prompted us to revisit how visitors moved from an area story to an object and then to checkout.</p></div></div>
+<div class="story"><div><small>V2 · Mid fidelity</small><h3>How much control did placement need?</h3></div><div><p>We replaced the pixel-art screens with a connected watercolour park. Across six areas we compared three ways to place an item. Visitors could pick a marked spot, activate a faded item automatically or position it freely.</p><p>I moderated one session during this round. The comparison helped us separate two decisions we had bundled together. Choosing what to support could be meaningful even when choosing coordinates added work.</p></div></div>
+<div class="story"><div><small>V3 · High fidelity</small><h3>Give players a role before asking them to give</h3></div><div><p>We narrowed the park to four areas. Players could create a Bear Friend, try a quest and collect a stamp without donating. Someone who already wanted to give could use Donate directly.</p><p>I analyzed the first round of V3 testing. Across eight moderated sessions, some players clicked the hut instead of the Information Bear. Others missed the quest list or felt rushed when the timer began before they understood the rules.</p></div></div>
+<div class="story"><div><small>Final iteration</small><h3>Make the next action visible</h3></div><div><p>I worked on the layout and dialogue so players could distinguish the guide, the Information Bear and the minigame. The final interface labels their roles and lets people choose a question or leave the conversation.</p><p>The game preview shows the task and duration before the player presses Start. A new-stamp notice connects the completed action to the Passport, where players can see what they earned and what remains.</p></div></div>
+</section><section id="solution"><small>05 / Solution</small><h2>Final solution</h2><figure class="hero-video"><video controls playsinline preload="metadata" aria-label="Friends Community team project video"><source src="Friends%20Community%20movie%20-%20G6.mp4" type="video/mp4"><a href="Friends%20Community%20movie%20-%20G6.mp4">Download project video</a></video><figcaption>Project film by Earthy Tones · Group 6</figcaption></figure>
+<p>Try the Essentials area. Pack a care kit, then ask the Information Bear why those everyday items matter. Your Passport records the quest. Bear Leafs can be spent on an outfit, while real donations go through a separate CanadaHelps link.</p>
+<a class="prototype" href="https://friends-community-v3.vercel.app/art" target="_blank" rel="noopener">Play Friends Community ↗</a>
+<h3 class="sub">Design system</h3><p>I used Noto Sans for dialogue, labels and instructions. A solid green button moves the story forward. A green outline gives players a quieter way to skip or defer a choice on either desktop or mobile.</p>
+<div class="palette"><strong>Noto Sans</strong><span style="background:#1A8344;color:white">#1A8344</span><span style="background:#FFF9EB;color:#182317">#FFF9EB</span><span style="background:#CFA874;color:#182317">#CFA874</span></div></section>
+<section id="reflection"><small>06 / Reflection</small><h2>Outcomes & reflection</h2><h3>What did players take away?</h3>
+<div class="stats"><p><b>6 of 8</b>recalled concrete examples of everyday support in the first V3 round.</p><p><b>3 of 6</b>could demonstrate both donation paths in the follow-up round.</p><p><b>14 of 21</b>recorded errors in that follow-up occurred in Essentials and Skills Development.</p></div>
+<div class="pair"><div><h3>What I learned</h3><p>One player read “Skills Development” as a place to improve their bear’s abilities. I had been using the Foundation’s language inside a game that gave those words a second meaning. In future tests, I’ll ask players what they expect a label to do before I watch where they click.</p></div>
+<div><h3>What I’d test next</h3><p>I’d compare a direct donation route with one that starts from a program story, then ask people to explain where their money would go. These sessions measured understanding and navigation. We still don’t know whether players would return or donate again.</p></div></div></section></main>
+<footer>
+  <div class="ft-label">Let's Connect</div>
+  <div class="ft-title">Say Hello.</div>
+  
+  <div class="ft-contact">
+    <a href="https://www.linkedin.com/in/carol-chen-6a4a75329/" class="ft-icon-btn" target="_blank">
+      <img src="icon-linkedin.png" alt="LinkedIn">
+    </a>
+    <a href="https://www.instagram.com/yougedashuaige?igsh=MW1qc3p1NmJnODJueA%3D%3D&utm_source=qr" class="ft-icon-btn" target="_blank">
+      <img src="icon-instagram.png" alt="Instagram">
+    </a>
+    <a href="mailto:YauchiTATA@Gmail.com" class="ft-icon-btn">
+      <img src="icon-mail.png" alt="Email">
+    </a>
+  </div>
+
+  <div class="ft-line"></div>
+  <div class="ft-copy">© 2026 Carol Chen — All rights reserved</div>
+</footer><script>const b=document.querySelector('.theme');function sync(){b.setAttribute('aria-pressed',document.documentElement.classList.contains('dark'))}sync();b.addEventListener('click',()=>{document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light')}catch(e){}sync()})</script><script>
+const rail=document.querySelector('.side-nav'),links=[...rail.querySelectorAll('a')],sections=links.map(a=>document.querySelector(a.hash));
+function track(){
+ const active=sections.filter(s=>s.getBoundingClientRect().top<=innerHeight*.38).pop();
+ rail.classList.toggle('show',!!active&&document.querySelector('footer').getBoundingClientRect().top>innerHeight*.68);
+ links.forEach(a=>{const on=a.hash.slice(1)===active?.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track()
+</script></body></html>
