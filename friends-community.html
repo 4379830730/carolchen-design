@@ -412,6 +412,28 @@ body{padding-top:117px}html{scroll-padding-top:130px}
 .test-results .vfind{margin:0}
 .test-results .vfind li{padding-top:0}
 @media(max-width:400px){.test-results .vresults{grid-template-columns:1fr}.test-results .vresults span{min-height:0}}
+
+@media(min-width:681px){
+.time{grid-template-columns:repeat(6,minmax(0,1fr))}
+.time li{padding:16px 10px 0 0;font-size:clamp(12px,1vw,14px);line-height:1.48;overflow-wrap:break-word}
+.time small{display:block;letter-spacing:.055em;font-size:clamp(10px,.8vw,11px)}
+.time b{font-size:clamp(13px,1.08vw,15px);line-height:1.28;margin:7px 0 6px;letter-spacing:-.02em}
+}
+.future h3{display:flex;align-items:center;gap:12px;color:var(--forest)}
+.future h3:before{content:"";background:#e5b468;width:7px;height:1.1em;border-radius:6px}
+.scope-grid,.reflection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 5%}
+.scope-grid{padding:0 9px 10px 0}
+.scope-grid article{display:flex;flex-direction:column;justify-content:space-between;background:#faf0d6;border-radius:20px;overflow:hidden;box-shadow:5px 5px #da906e,9px 9px #f2ded2}
+.scope-grid article>div{padding:clamp(22px,2.6vw,38px) clamp(22px,3vw,44px) 26px}
+.scope-grid h4{font-size:clamp(20px,1.65vw,24px);text-align:center;line-height:1.15;margin:0 0 24px;letter-spacing:-.025em;color:#2f2017}
+.scope-grid p{font-size:15px;color:#392c23;line-height:1.5}
+.scope-grid img{width:100%;height:auto;border-radius:15px 15px 0 0}
+.dark .scope-grid article{box-shadow:5px 5px #b17654,9px 9px #503f35}
+#reflection>h3{max-width:52ch;text-wrap:balance;line-height:1.2}
+#reflection .stats{margin-bottom:38px}
+#reflection .stats p{margin:0}
+.reflection-grid h3{font-size:clamp(19px,1.5vw,22px);line-height:1.2}
+@media(max-width:720px){.scope-grid,.reflection-grid{grid-template-columns:1fr;gap:28px}}
 </style></head><body><nav id="nav" class="show">
     <a href="index.html" class="nav-logo">
       <span class="nav-rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>
@@ -582,11 +604,35 @@ body{padding-top:117px}html{scroll-padding-top:130px}
 <a href="case-assets/system-typography.jpg" target="_blank" rel="noopener" aria-label="View full-size Typography guide in a new tab"><img loading="lazy" src="case-assets/system-typography.jpg" width="1440" height="1920" alt="Noto Sans type scale with weights, sizes and line heights for headings, body text and buttons"></a></details>
 <details><summary>Icons</summary>
 <a href="case-assets/system-icon.jpg" target="_blank" rel="noopener" aria-label="View full-size Icons guide in a new tab"><img loading="lazy" src="case-assets/system-icon.jpg" width="1440" height="1830" alt="Navigation, controls, people, weather, giving, accessibility and time icons"></a></details>
-</div></section>
-<section id="reflection"><small>06 / Reflection</small><h2>Outcomes & reflection</h2><h3>What did players take away?</h3>
-<div class="stats"><p><b>6 of 8</b>recalled concrete examples of everyday support in the first V3 round.</p><p><b>3 of 6</b>could demonstrate both donation paths in the second round.</p><p><b>14 of 21</b>recorded errors in the second round occurred in Essentials and Skills Development.</p></div>
-<div class="pair"><div><h3>What I learned</h3><p>One player read “Skills Development” as a place to improve their bear’s abilities. I had been using the Foundation’s language inside a game that gave those words a second meaning. In future tests, I’ll ask players what they expect a label to do before I watch where they click.</p></div>
-<div><h3>What I’d test next</h3><p>I’d compare a direct donation route with one that starts from a program story, then ask people to explain where their money would go. These sessions measured understanding and navigation. We still don’t know whether players would return or donate again.</p></div></div></section></main>
+</div>
+<div class="future">
+<h3 class="sub">Future Scope</h3>
+<div class="scope-grid">
+<article>
+<div><h4>New Functionalities</h4>
+<p><strong>Account management.</strong> Let players create an account and pick up where they left off on any device.</p>
+<p><strong>Leaderboards.</strong> Let players compare minigame scores with others.</p>
+<p><strong>Admin tools.</strong> Give Foundation staff a dashboard to manage accounts and leaderboards.</p></div>
+<img loading="lazy" width="665" height="210" src="case-assets/scope-park.jpg" alt="Friends Community park with the Foundation sign between two areas">
+</article>
+<article>
+<div><h4>More Content</h4>
+<p><strong>New areas.</strong> Add destinations to the park as the Foundation introduces new campaigns.</p>
+<p><strong>New minigames.</strong> Give each new area a hands-on activity that shows how the corresponding program helps local families.</p></div>
+<img loading="lazy" width="665" height="210" src="case-assets/scope-game.jpg" alt="A bear beside a winter minigame board filled with gifts">
+</article>
+</div></div></section>
+<section id="reflection"><small>06 / Reflection</small><h2>Outcomes &amp; reflection</h2>
+<h3>Players remembered the cause, but donation paths were easy to miss</h3>
+<div class="stats"><p><b>6 of 8</b>players in V3 recalled examples of everyday support the Foundation provides.</p>
+<p><b>30 of 36</b>task attempts in V4 were successful across six participants.</p>
+<p><b>3 of 6</b>players in V4 could show us both donation paths.</p></div>
+<div class="reflection-grid">
+<div><h3>How feedback shaped V4</h3><p>Some players clicked a building when they wanted help. Others paused on the map, unsure where to go. I had written dialogue to guide them, but they had to find the bear before they could read it. We added a welcome from the Guide Bear and labelled the Information Bear’s role.</p></div>
+<div><h3>What the tests couldn’t tell us</h3><p>Two people accounted for 18 of the 21 errors in V4. With only six participants, I couldn’t tell how common those difficulties would be. The sessions also ended before we could see whether players would come back or become monthly donors.</p></div>
+<div><h3>What I learned about language</h3><p>One player thought “Skills Development” meant upgrading their bear’s abilities. I had used the Foundation’s terminology without considering what those words meant inside a game. In my next study, I’ll ask players what they expect to find before they click a label.</p></div>
+<div><h3>How my UX practice changed</h3><p>In V1, one participant rated the task 6 out of 7 for ease but never got past payment. That changed how I interpret feedback. I now pair each rating with what the participant did and where they needed help. For the next test, I’d ask players to find a donation route and explain where their gift would go.</p></div>
+</div></section></main>
 <footer>
   <div class="ft-label">Let's Connect</div>
   <div class="ft-title">Say Hello.</div>

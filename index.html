@@ -553,6 +553,8 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
 .community-cover > span { font-family:'Jersey 10',sans-serif; font-size:clamp(46px,5vw,72px); line-height:.85; letter-spacing:.02em; }
 .community-star { display:inline-block; color:#f14f9b; margin-left:8px; }
 .community-cover small { margin-top:24px; font-size:10px; font-weight:700; letter-spacing:.15em; }
+.community-card {color:inherit;text-decoration:none}
+.community-card:focus-visible {outline:3px solid var(--accent);outline-offset:5px}
 .community-card .pcard-left h3 { margin-top:auto; }
 @media(max-width:900px){.community-cover{min-height:220px}.community-cover > span{font-size:48px}.community-cover small{margin-top:16px}}
 </style>
@@ -652,7 +654,7 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
       </div>
     </div>
 
-    <div class="pcard featured community-card reveal">
+    <a href="friends-community.html" class="pcard featured community-card reveal" aria-label="View Friends Community case study">
       <div class="pcard-img">
         <img src="friends-community-cover.jpg" alt="Friends Community interactive experience">
       </div>
@@ -662,9 +664,9 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
           <p>Helping young people learn about Child and Family Services of Grand Erie Foundation.</p>
           <div class="chips"><span class="chip">UX Research</span><span class="chip">Web Design</span></div>
         </div>
-        <span class="chip">Coming soon</span>
+        <span class="go" aria-hidden="true">→</span>
       </div>
-    </div>
+    </a>
 
     <div class="pcard reveal">
       <div class="pcard-img">
