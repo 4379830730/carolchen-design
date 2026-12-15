@@ -579,6 +579,18 @@ main .pair{gap:clamp(32px,5vw,78px)}
 }
 </style><style>
 #primary-research{scroll-margin-top:145px}
+.pr-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0;gap:20px;color:var(--forest)}
+.pr-people>div{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pr-people strong{font-size:18px;line-height:1.35;letter-spacing:-.02em;text-align:center}
+.pr-people .sample-people{gap:6px}
+.pr-people .sample-people svg{width:26px;height:35px}
+@media(max-width:760px){
+.pr-people{grid-template-columns:1fr;margin:28px 0;gap:16px}
+.pr-people>div{flex-direction:row;gap:14px}
+.pr-people strong{font-size:16px;text-align:left}
+.pr-people .sample-people{flex:0 0 76px}
+.pr-people .sample-people svg{width:20px;height:27px}
+}
 @media(min-width:761px){#process .pr-findings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head><body><nav id="nav" class="show">
@@ -690,7 +702,12 @@ main .pair{gap:clamp(32px,5vw,78px)}
 <h3 class="sub">Competitive analysis</h3><p>How do organizations turn a first encounter into ongoing support? We compared five child and family organizations, five monthly giving programs and two activity-based fundraising models. Four examples shaped our thinking.</p>
 <div class="hcbench"><div><div class="note-body"><h4>UNICEF</h4><p>Tied gift amounts to examples such as nutrition and emergency supplies.</p><p>Show what a gift can provide before asking for money.</p></div></div><div><div class="note-body"><h4>SickKids</h4><p>Welcomed monthly donors and followed up with stories and updates.</p><p>Distinguish what a gift could fund from what it actually achieved.</p></div></div><div><div class="note-body"><h4>Canadian Red Cross</h4><p>Let donors change amounts or skip payments through a portal.</p><p>Give donors control without relying on staff for every change.</p></div></div><div><div class="note-body"><h4>RBC Race for the Kids</h4><p>Invited people to join an activity and bring friends into fundraising.</p><p>Offer a way to take part before making a financial commitment.</p></div></div></div>
 <h3 class="sub" id="primary-research">Primary research: Interviews &amp; survey</h3>
-<p>We interviewed 3 past donors, 2 non-donors and 2 fundraising specialists. We grouped their feedback into themes and compared them with our survey responses and website review.</p>
+<p>We interviewed 7 people and compared the themes from those conversations with our survey findings and website review.</p>
+<div class="pr-people" role="list" aria-label="Interview participants">
+<div role="listitem"><span class="sample-people" aria-hidden="true"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg></span><strong>3 past donors</strong></div>
+<div role="listitem"><span class="sample-people" aria-hidden="true"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg></span><strong>2 non-donors</strong></div>
+<div role="listitem"><span class="sample-people" aria-hidden="true"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg></span><strong>2 fundraising specialists</strong></div>
+</div>
 <div class="hcgrid hcissues pr-findings">
 <div class="hcitem"><small>01</small><h4>Stories make support tangible</h4><p>People wanted to hear the story behind a gift. Who needed the supplies, and what changed for the family after they received them?</p></div>
 <div class="hcitem"><small>02</small><h4>Small gifts can feel manageable</h4><p>Some interviewees were open to a small monthly gift if they could choose the amount and easily pause or cancel it.</p></div>
