@@ -110,7 +110,7 @@ h2{font-size:clamp(29px,3.1vw,44px);margin:14px 0 40px}h3{font-size:clamp(21px,1
 p,li{font-size:clamp(15px,1.13vw,16px);line-height:1.6;color:var(--muted);text-wrap:pretty}
 p+p{margin-top:16px}small,.tag,dt{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:var(--forest)}
 img,video{display:block;max-width:100%}.index img{background:white;border-radius:22px;overflow:hidden}
-.index{background:var(--paper);border-radius:22px;padding:32px 7%;grid-template-columns:32% 63%}.index img{max-height:260px;justify-self:center;mix-blend-mode:multiply}.dark .index img{mix-blend-mode:normal}
+.index{padding:32px 7%;grid-template-columns:32% 63%}.index img{max-height:260px;justify-self:center;mix-blend-mode:multiply}.dark .index img{mix-blend-mode:normal}
 .index a{display:flex;align-items:center;gap:16px;font-size:clamp(15px,1.22vw,18px);font-weight:600;text-decoration:none;padding:11px 0}.index a+a{border-top:1px solid var(--line)}.index a:hover{color:var(--pink)}
 section{padding:clamp(58px,7vw,106px) 0;border-bottom:1px solid var(--line)}
 .pair{align-items:start;gap:36px}.sub{margin:54px 0 22px}
@@ -499,7 +499,7 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
 body{overflow-x:clip;isolation:isolate}
 main{--space:clamp(68px,7.6vw,118px);--band:#f6f7f6;--card:#f7f8f7;--tint:#edf5ef}
 .dark main{--band:#191b1a;--card:#202321;--tint:#1b3126}
-#contents{margin:clamp(38px,6vw,94px) auto var(--space)}
+#contents{margin:0 auto;padding-block:clamp(150px,13vw,224px);min-height:calc(100svh - 117px);align-content:center}
 main>section{position:relative;border:none;padding:clamp(80px,9vw,152px) 0}
 main>section:is(#overview,#process,#solution){--paper:var(--bg)}
 main>section:is(#overview,#process,#solution):before{content:"";position:absolute;inset:0;z-index:-1;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
@@ -510,7 +510,7 @@ main h3{line-height:1.18}
 main .pair{gap:clamp(32px,5vw,78px)}
 #process .profile:not(:first-child){background:var(--bg)}
 #process .hcissues .hcitem{background:var(--bg);border-radius:16px;padding:22px}
-#role{min-height:calc(80svh - 80px);display:flex;flex-direction:column;justify-content:center}
+#role{padding-block:clamp(150px,13vw,224px);min-height:calc(100svh - 117px);display:flex;flex-direction:column;justify-content:center}
 #iterations .round{margin-top:clamp(100px,11vw,168px);padding:0}
 #iterations #v1{margin-top:var(--space)}
 .round .version-title{font-size:clamp(25px,2.6vw,39px);align-items:baseline;line-height:1.18}
@@ -533,20 +533,24 @@ main .pair{gap:clamp(32px,5vw,78px)}
 .updates{gap:32px;margin:40px 0 54px}
 .updates>div{padding:clamp(20px,2.25vw,36px);background:var(--card);border-radius:22px;min-width:0}
 .updates>div.wide{background:var(--tint)}
-.updates small span,.revision span{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;color:white;background:#116130;letter-spacing:0;font-size:14px;font-weight:700}
-.updates h5,#iterations .testing h4.revision{font-size:clamp(20px,1.7vw,25px);line-height:1.22;margin:18px 0 14px}
-#iterations #v4>h4.revision,#iterations #v4>.controls{margin-top:var(--space)}
-#iterations #v4 .revision{align-items:baseline;gap:13px}
-#iterations #v4 .controls h4{margin-top:0}
-#iterations #v4 .notes:not(.controls){background:var(--card);padding:clamp(12px,2vw,30px);border-radius:20px;margin-top:26px}
-#v4 .notes:not(.controls) figure+figure figcaption{color:var(--forest)}
-#reflection .lesson{font-size:clamp(22px,2.15vw,32px);line-height:1.36;letter-spacing:-.025em;font-weight:600;color:var(--ink);max-width:47ch;margin:0 0 clamp(48px,6vw,88px);text-wrap:balance}
+.updates small span{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;color:white;background:#116130;letter-spacing:0;font-size:14px;font-weight:700}
+.updates h5{font-size:clamp(20px,1.7vw,25px);line-height:1.22;margin:18px 0 14px}
+#v4 .updates{margin-bottom:0}
+#v4 .updates .notes figure,#v4 .help-card figure{margin-top:0}
+#v4 .notes figure+figure figcaption{color:var(--forest)}
+#v4 .help-card{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
+#iterations #v4 #round-2{margin-top:0;padding-top:clamp(98px,10vw,156px)}
+@media(max-width:760px){
+ #v4 .help-card{grid-template-columns:1fr;gap:20px}
+ #iterations #v4 #round-2{padding-top:84px}
+}
+
 .reflection-grid{gap:52px 7%}
 .reflection-grid h3{color:var(--forest);margin-bottom:16px}
 @media(max-width:760px){
  main{--space:60px}
  main>section{padding:72px 0}
- #role{min-height:0}
+ #contents,#role{min-height:0;padding-block:104px}
  .updates,.comparison,.reflection-grid{grid-template-columns:1fr;gap:28px}
  .reflection-grid{gap:38px}
  .version-date{margin-bottom:24px}
@@ -744,16 +748,12 @@ main .pair{gap:clamp(32px,5vw,78px)}
 </div></article>
 <article class="round testing" id="v4"><h3 class="version-title">Version 4 · Final iteration</h3><small class="version-date">Nov 22–30</small>
 <p>We used the V3 findings to revise four moments in the player journey, from choosing a destination to getting help during a quest.</p>
-<h4 class="revision"><span>01</span>Show what goes into a care kit before the timer starts</h4>
-<p>Players could miss the checklist while learning the controls. We introduced the purpose of a kit first, then showed how to find supplies and pack them before asking players to start.</p>
-<div class="notes"><figure><a target="_blank" rel="noopener" href="case-assets/kit-before.webp"><img loading="lazy" src="case-assets/kit-before.webp" style="aspect-ratio:auto 725/535" alt="A single prompt explaining the three-item checklist"></a><figcaption>Before</figcaption></figure><figure><a target="_blank" rel="noopener" href="case-assets/kit-after.webp"><img loading="lazy" src="case-assets/kit-after.webp" style="aspect-ratio:auto 1055/620" alt="Care kit introduction and a sequence of illustrated instructions"></a><figcaption>After</figcaption></figure></div>
-<div class="notes controls"><div><h4 class="revision"><span>02</span>Keep help within reach during play</h4><p>Players who forgot a step needed a way to check the rules mid-round. We placed help beside pause and exit so they could revisit the instructions.</p></div><figure><a target="_blank" rel="noopener" href="case-assets/help.webp"><img loading="lazy" src="case-assets/help.webp" style="aspect-ratio:auto 1565/865" alt="Exit, pause and help controls in the top left of the game"></a></figure></div>
-<h4 class="revision"><span>03</span>Make it clear that players can talk to the bears</h4>
-<p>Some players clicked the building instead of the bear. We paired the Information Bear’s name with an information icon and an “Area Information” label to show what a click would reveal.</p>
-<div class="notes"><figure><a target="_blank" rel="noopener" href="case-assets/bear-before.webp"><img loading="lazy" src="case-assets/bear-before.webp" style="aspect-ratio:auto 670/400" alt="Bear with a name label next to a building"></a><figcaption>Before</figcaption></figure><figure><a target="_blank" rel="noopener" href="case-assets/bear-after.webp"><img loading="lazy" src="case-assets/bear-after.webp" style="aspect-ratio:auto 765/485" alt="Information Bear with an area information label and icon"></a><figcaption>After</figcaption></figure></div>
-<h4 class="revision"><span>04</span>Give players a first destination</h4>
-<p>On the main map, players saw four places to visit and little guidance on where to begin. We added a welcome from the Guide Bear that points them toward Essentials.</p>
-<div class="notes"><figure><a target="_blank" rel="noopener" href="case-assets/map-before.webp"><img loading="lazy" src="case-assets/map-before.webp" style="aspect-ratio:auto 820/415" alt="Four destinations on the original park map"></a><figcaption>Before</figcaption></figure><figure><a target="_blank" rel="noopener" href="case-assets/map-after.webp"><img loading="lazy" src="case-assets/map-after.webp" style="aspect-ratio:auto 975/475" alt="Guide Bear welcoming the player and suggesting Essentials"></a><figcaption>After</figcaption></figure></div>
+<div class="updates">
+<div class="wide"><small><span>01</span> Care Kit Quest</small><h5>Show what goes into a care kit before the timer starts</h5><p>Players could miss the checklist while learning the controls. We introduced the purpose of a kit first, then showed how to find supplies and pack them before asking players to start.</p><div class="notes"><figure><a target="_blank" rel="noopener" href="case-assets/kit-before.webp"><img loading="lazy" src="case-assets/kit-before.webp" style="aspect-ratio:auto 725/535" alt="A single prompt explaining the three-item checklist"></a><figcaption>Before</figcaption></figure><figure><a target="_blank" rel="noopener" href="case-assets/kit-after.webp"><img loading="lazy" src="case-assets/kit-after.webp" style="aspect-ratio:auto 1055/620" alt="Care kit introduction and a sequence of illustrated instructions"></a><figcaption>After</figcaption></figure></div></div>
+<div class="help-card"><div><small><span>02</span> In-game help</small><h5>Keep help within reach during play</h5><p>Players who forgot a step needed a way to check the rules mid-round. We placed help beside pause and exit so they could revisit the instructions.</p></div><figure><a target="_blank" rel="noopener" href="case-assets/help.webp"><img loading="lazy" src="case-assets/help.webp" style="aspect-ratio:auto 1565/865" alt="Exit, pause and help controls in the top left of the game"></a></figure></div>
+<div class="wide"><small><span>03</span> Information Bear</small><h5>Make it clear that players can talk to the bears</h5><p>Some players clicked the building instead of the bear. We paired the Information Bear’s name with an information icon and an “Area Information” label to show what a click would reveal.</p><div class="notes"><figure><a target="_blank" rel="noopener" href="case-assets/bear-before.webp"><img loading="lazy" src="case-assets/bear-before.webp" style="aspect-ratio:auto 670/400" alt="Bear with a name label next to a building"></a><figcaption>Before</figcaption></figure><figure><a target="_blank" rel="noopener" href="case-assets/bear-after.webp"><img loading="lazy" src="case-assets/bear-after.webp" style="aspect-ratio:auto 765/485" alt="Information Bear with an area information label and icon"></a><figcaption>After</figcaption></figure></div></div>
+<div class="wide"><small><span>04</span> Guide Bear</small><h5>Give players a first destination</h5><p>On the main map, players saw four places to visit and little guidance on where to begin. We added a welcome from the Guide Bear that points them toward Essentials.</p><div class="notes"><figure><a target="_blank" rel="noopener" href="case-assets/map-before.webp"><img loading="lazy" src="case-assets/map-before.webp" style="aspect-ratio:auto 820/415" alt="Four destinations on the original park map"></a><figcaption>Before</figcaption></figure><figure><a target="_blank" rel="noopener" href="case-assets/map-after.webp"><img loading="lazy" src="case-assets/map-after.webp" style="aspect-ratio:auto 975/475" alt="Guide Bear welcoming the player and suggesting Essentials"></a><figcaption>After</figcaption></figure></div></div>
+</div>
 <h4 id="round-2" class="testing-title">Usability testing</h4>
 <p>Six people tested the revised experience. Two came from each age group (18–24, 25–34 and 35–44). Three had donated in the past year. Only one played casual games weekly or more often.</p>
 <div class="test-results"><h4 class="testing-title">Test results</h4>
@@ -798,7 +798,7 @@ main .pair{gap:clamp(32px,5vw,78px)}
 </article>
 </div></div></section>
 <section id="reflection"><small>06 / Looking back</small><h2>Reflection</h2>
-<p class="lesson">I spent a lot of time writing helpful dialogue. Then I watched players walk right past the bear who delivered it.</p>
+
 <div class="reflection-grid">
 <div><h3>Guidance starts before the conversation</h3><p>When players clicked a building for help, I could see why my dialogue wasn’t reaching them. We gave the Guide Bear a welcome message and labelled the Information Bear “Area Information.” I now test whether people can find help before I ask if the instructions make sense.</p></div>
 <div><h3>A familiar word can change meaning</h3><p>One player expected “Skills Development” to upgrade their bear’s abilities. I’d borrowed the Foundation’s language without thinking about what it meant inside a game. Next time, I’ll ask players what they expect behind each label before they click.</p></div>
