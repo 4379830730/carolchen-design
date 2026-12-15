@@ -594,6 +594,54 @@ main .pair{gap:clamp(32px,5vw,78px)}
 }
 @media(min-width:761px){#process .pr-findings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.fc-intro{margin:var(--space) 0 clamp(34px,4vw,60px);display:grid;grid-template-columns:32% 1fr;gap:6%}
+#solution .fc-intro h3{color:var(--forest);font-size:clamp(22px,2vw,30px);margin:0 0 18px;letter-spacing:-.035em}
+.fc-intro p{margin:0}
+.fc-audience{display:flex;align-items:center;gap:15px;font-size:clamp(16px,1.45vw,22px);font-weight:700}
+.fc-audience span{width:clamp(88px,8.5vw,130px);aspect-ratio:236/116;flex:none;background:url(case-assets/popup-donor-art.jpg) 5.84% 9.04% / 650.85% auto no-repeat;mask-image:radial-gradient(circle at 24% 50%,#000 29%,transparent 30%),radial-gradient(circle at 76% 50%,#000 29%,transparent 30%)}
+#explore-map{width:100vw;margin-inline:calc(50% - 50vw);background:#fffbf3;min-height:calc(100svh - 117px);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:clip;padding:24px 0 14px;color:#104c2d;scroll-margin-top:12px}
+.fc-prompt{display:flex;gap:10px;align-items:center;font-size:clamp(15px,1.25vw,20px);font-weight:650;z-index:1}
+.fc-world{position:relative;width:min(100%,max(750px,calc(200svh - 380px)),1960px);aspect-ratio:2;isolation:isolate;container-type:inline-size}
+.fc-scenery{width:100%;height:100%;display:block;overflow:visible;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 3%,#000 98%,transparent);mask-composite:intersect}
+.fc-cut{transform-box:view-box;transition:transform .36s cubic-bezier(.2,.75,.35,1.2),filter .36s}
+.fc-cut:nth-of-type(1){transform-origin:22% 45%}
+.fc-cut:nth-of-type(2){transform-origin:70.5% 46%}
+.fc-cut:nth-of-type(3){transform-origin:24% 83%}
+.fc-cut:nth-of-type(4){transform-origin:74% 85%}
+.fc-cut.lift{transform:translateY(-1.2%) scale(1.065);filter:drop-shadow(0 11px 6px #421e005e) brightness(1.045)}
+.fc-stop{position:absolute;display:flex;justify-content:center;align-items:flex-end;transform:translateX(-50%);margin:0;padding:0;background:none;border:none;cursor:pointer;touch-action:manipulation;font:inherit;overflow:visible;outline:none;color:#063f20}
+.fc-stop span{position:relative;display:block;background:#fffdf6;white-space:nowrap;padding:.38em 1em;border-radius:40px;font-size:clamp(12px,1.35cqw,23px);font-weight:700;letter-spacing:-.025em;line-height:1.2;box-shadow:0 3px 9px #3f220644;transform:translateY(50%);transition:background .25s,color .25s}
+.fc-stop[aria-expanded=true] span{background:#116130;color:white}
+.fc-stop:focus-visible span{outline:3px solid #ffb42e;outline-offset:3px}
+#solution .fc-guide{position:absolute;bottom:0;left:-55%;width:200%;height:110%;max-width:none;object-fit:contain;pointer-events:none;border-radius:0;filter:drop-shadow(0 4px 1px white) drop-shadow(0 -2px 1px white) drop-shadow(0 7px 5px #42230050);transform-origin:bottom center;animation:guideBob 4s ease-in-out infinite;transition:scale .3s}
+@keyframes guideBob{50%{transform:translateY(-3%)}}
+.fc-stop[aria-expanded=true] .fc-guide{scale:1.09}
+.fc-story{position:absolute;z-index:2;pointer-events:none;background:white;color:#282922;width:clamp(210px,23cqw,334px);padding:clamp(14px,1.4cqw,24px);font-size:clamp(14px,1.2cqw,19px);line-height:1.45;box-shadow:0 9px 25px #36210640;border-radius:17px;animation:fcPop .2s ease-out}
+.fc-story strong{display:block;font-size:1.22em;line-height:1.2;margin-bottom:.35em;color:#116130}
+.fc-story:before{content:"";position:absolute;top:57%;right:99%;border:12px solid transparent;border-right:19px solid white}
+#story0,#story1{top:6%;left:34%}#story1{left:auto;right:44%}
+#story2{left:37%;bottom:19%}#story3{right:43%;bottom:19%}#story4{left:55%;bottom:13%}
+:is(#story1,#story3):before{right:auto;left:99%;transform:rotate(180deg)}
+@keyframes fcPop{from{opacity:0;transform:translateY(6px)}}
+@media(min-width:1261px){.fc-world{max-width:79vw}}
+@media(max-aspect-ratio:1/1),(max-height:570px){#explore-map{min-height:0;padding-block:30px}.fc-world{width:100%}}
+@media(max-width:760px){
+.fc-intro{grid-template-columns:1fr;gap:32px}
+#solution .fc-intro h3{margin-bottom:12px}
+#explore-map{min-height:0;padding:26px 0 32px}
+.fc-world{width:100%;margin-top:12px}
+.fc-stop span{font-size:clamp(10px,2.7cqw,14px);padding:.36em .62em}
+.fc-world:has(.fc-story:not([hidden])){margin-bottom:136px}
+#explore-map .fc-story{left:5%;right:auto;top:calc(100% + 12px);bottom:auto;width:90%;font-size:14px;padding:14px 16px}
+.fc-story:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){#solution .fc-guide,.fc-stop span,.fc-story,.fc-cut{animation:none;transition:none}}
+.fc-stop[aria-expanded=true]::before{content:"";position:absolute;top:3%;left:10%;width:clamp(12px,2cqw,36px);aspect-ratio:1;background:#ffc346;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);z-index:2}
+.fc-story[hidden]{display:none}
+@media(hover:none){.fc-prompt span{display:none}.fc-prompt:after{content:"Tap to explore"}}
+@media(prefers-reduced-motion:no-preference){.fc-cut:not(.lift){animation:fcDrift 5s ease-in-out infinite}.fc-cut:nth-of-type(even){animation-delay:-2.5s}@keyframes fcDrift{50%{translate:0 -.35%}}}
+</style>
 </head><body><nav id="nav" class="show">
     <a href="index.html" class="nav-logo">
       <span class="nav-rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>
@@ -814,6 +862,29 @@ main .pair{gap:clamp(32px,5vw,78px)}
 <div class="stats"><p><b>83%</b>of tasks were completed across six sessions, or 30 of 36 attempts.</p><p><b>4.0 / 5</b>for mission and navigation. Players recognized all four areas the Foundation funds.</p><p><b>3.2 / 5</b>for engagement. Players felt that two minutes was too long for a minigame.</p></div>
 <p>Two participants accounted for 18 of the 21 errors. Only three of six players demonstrated both donation routes.</p></div>
 </article></section><section id="solution"><small>05 / V4</small><h2>Final solution</h2><figure class="hero-video"><video controls playsinline preload="metadata" aria-label="Friends Community team project video"><source src="Friends%20Community%20movie%20-%20G6.mp4" type="video/mp4"><a href="Friends%20Community%20movie%20-%20G6.mp4">Download project video</a></video><figcaption>Project film by Earthy Tones · Group 6</figcaption></figure>
+<div class="fc-intro">
+<div><h3>Target User</h3><div class="fc-audience"><span aria-hidden="true"></span>Young Donors</div></div>
+<div><h3>Value Proposition</h3><p>Friends Community helps young adults discover the Foundation’s work through play. They create a Bear Friend, explore four areas and play mini-games to learn about local needs and ways to help.</p></div>
+</div>
+<div id="explore-map" role="group" aria-label="Explore Friends Community">
+<div class="fc-prompt"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17 5 9q-1-3 2-3l6 8-1-3q1-3 4 0 1-3 4 0 3-1 5 6l-1 5-8 4L5 21q-1-3 4-2Z M2 4l-1-1 M8 2l1-1 M12 6h2 M2 12l-1 1"/></svg><span>Hover or tap to explore</span></div>
+<div class="fc-world">
+<svg class="fc-scenery" viewBox="0 0 1774 887" aria-hidden="true">
+<defs><clipPath id="shop0"><path d="M224 230 Q221 218 235 208 L295 144 473 123 538 175 Q547 202 525 209 L525 321 Q608 359 527 388 Q381 420 259 382 Q208 360 246 324 L260 305 260 262 242 250Z"/></clipPath><clipPath id="shop1"><path d="M1025 338 L1030 310 993 264 1018 245 1040 268 1074 272 1070 249 1038 239 1044 218 1076 193 1182 150 1197 130 1222 136 1228 157 1338 194 1355 218 1374 202 1424 199 1472 254 1459 267 1460 324 1507 336 1503 364 1451 368 Q1484 402 1353 412 Q1203 416 1201 383 Q1116 379 1081 353 L1034 351Z"/></clipPath><clipPath id="shop2"><path d="M206 540 Q198 517 236 492 Q350 374 478 499 L502 470 564 476 624 545 613 566 615 610 638 629 628 650 563 659 Q677 705 542 736 Q426 757 325 728 Q271 701 321 676 L344 657 281 665 216 644 204 597 227 572 226 542Z"/></clipPath><clipPath id="shop3"><path d="M1026 693 Q1012 651 1081 615 L1104 595 1083 585 1113 544 1134 491 1160 498 1197 445 1231 481 1289 437 1350 442 1409 482 1448 474 1472 440 1543 528 1595 622 Q1657 672 1600 683 L1581 710 1477 736 Q1299 787 1046 715Z"/></clipPath></defs>
+<image id="park-art" width="1774" height="887" href="case-assets/popup-grove.jpg"/>
+<g class="fc-cut"><g clip-path="url(#shop0)"><use href="#park-art"/></g></g><g class="fc-cut"><g clip-path="url(#shop1)"><use href="#park-art"/></g></g><g class="fc-cut"><g clip-path="url(#shop2)"><use href="#park-art"/></g></g><g class="fc-cut"><g clip-path="url(#shop3)"><use href="#park-art"/></g></g>
+</svg>
+<button type="button" class="fc-stop" style="left:22%;bottom:55%;width:21%;height:32%" aria-expanded="false" aria-controls="story0"><span>Essentials</span></button>
+<div id="story0" class="fc-story" hidden><strong>Essentials</strong>Pack a care kit and see how everyday supplies can help a family meet basic needs.</div>
+<button type="button" class="fc-stop" style="left:70.5%;bottom:54%;width:26%;height:32%" aria-expanded="false" aria-controls="story1"><span>Education</span></button>
+<div id="story1" class="fc-story" hidden><strong>Education</strong>Explore the bookstall to learn how school supplies can help students take part in class.</div>
+<button type="button" class="fc-stop" style="left:24%;bottom:17%;width:25%;height:33%" aria-expanded="false" aria-controls="story2"><span>Skills Development</span></button>
+<div id="story2" class="fc-story" hidden><strong>Skills Development</strong>Visit the workshop to discover how young people can practise everyday skills and become more independent.</div>
+<button type="button" class="fc-stop" style="left:74%;bottom:15%;width:31%;height:35%" aria-expanded="false" aria-controls="story3"><span>Holiday Gift</span></button>
+<div id="story3" class="fc-story" hidden><strong>Holiday Gift</strong>Explore the snowy market to see how the Foundation helps families celebrate the holidays with gifts for children.</div>
+<button type="button" class="fc-stop" style="left:49%;bottom:5%;width:12%;height:26%" aria-expanded="false" aria-controls="story4"><img class="fc-guide" src="case-assets/popup-guide.png" alt=""><span>Guide Bear</span></button>
+<div id="story4" class="fc-story" hidden><strong>Guide Bear</strong>Meet your guide to the park. Guide Bear introduces the four areas and helps you decide where to explore first.</div>
+</div></div>
 <div id="prototype">
 <h3 class="sub">Play Prototype</h3>
 <p>Try Friends Community as a guest. Choose any of the four areas to start exploring, meet the bears and play at your own pace.</p>
@@ -921,5 +992,28 @@ addEventListener('scroll',track,{passive:true});addEventListener('resize',track)
  document.addEventListener('fullscreenchange',syncFull);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){shell.classList.remove('expanded');syncFull()}});
  document.querySelectorAll('.design-guides details').forEach(el=>el.addEventListener('toggle',track));
+})();
+</script><script>
+(()=>{
+ const world=document.querySelector('.fc-world');
+ const stops=[...world.querySelectorAll('.fc-stop')],cuts=world.querySelectorAll('.fc-cut');
+ let pinned=-1;
+ function show(n){
+   stops.forEach((el,i)=>{
+     el.setAttribute('aria-expanded',String(n===i));
+     el.nextElementSibling.hidden=n!==i;
+     cuts[i]?.classList.toggle('lift',n===i);
+   });
+ }
+ function clearMap(){pinned=-1;show(-1)}
+ stops.forEach((el,i)=>{
+   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
+   el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(pinned)});
+   el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))show(i)});
+   el.addEventListener('click',()=>{pinned=pinned===i?-1:i;show(pinned)});
+   el.addEventListener('blur',clearMap);
+ });
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.fc-stop'))clearMap()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')clearMap()});
 })();
 </script></body></html>
