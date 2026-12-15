@@ -577,7 +577,35 @@ main .pair{gap:clamp(32px,5vw,78px)}
 #v1 .sample-group{flex-direction:row;align-items:center}
 #v1 .sample-people{width:95px}
 }
-</style></head><body><nav id="nav" class="show">
+</style><style>
+#primary-research{scroll-margin-top:145px}
+.pr-study{--pr-card:#fff}
+.dark .pr-study{--pr-card:#242424}
+.pr-study h4{font-size:clamp(19px,1.6vw,24px);margin:0 0 16px;letter-spacing:-.025em}
+.pr-study p{margin:14px 0 0}
+.pr-groups,.pr-map,.pr-survey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr-groups{margin:22px 0}
+.pr-groups>div,.pr-map>div,.pr-chart,.pr-study summary{background:var(--pr-card);border-radius:16px;padding:20px}
+.pr-groups>div,.pr-study summary{display:flex;align-items:center;gap:14px;font-weight:600;color:var(--forest)}
+.pr-study .sample-people{width:auto;flex:none;color:var(--forest)}
+.pr-study details{margin-top:22px}
+.pr-study summary{cursor:pointer;justify-content:space-between;list-style:none}
+.pr-study summary::-webkit-details-marker{display:none}
+.pr-study summary:after{content:"+";font-size:24px;line-height:1}
+.pr-study details[open] summary:after{content:"−"}
+.pr-map{margin-top:14px}
+.pr-map b{display:block;color:var(--forest);font-size:13px;margin-bottom:8px}
+.pr-map p,.pr-caption,.pr-bar{font-size:15px;line-height:1.5}
+.pr-survey{grid-template-columns:1fr 1.1fr;gap:5%;margin:clamp(40px,5vw,72px) 0 30px;align-items:center}
+.pr-chart{padding:clamp(20px,2.2vw,34px)}
+.pr-caption{margin-top:6px;color:var(--muted)}
+.pr-bar{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:18px}
+.pr-bar b,.pr-study>p strong{color:var(--forest)}
+.pr-bar>div{grid-column:1/-1;background:#8883;border-radius:8px}
+.pr-bar>div>div{height:8px;border-radius:8px;background:var(--forest)}
+@media(max-width:900px){.pr-groups,.pr-map,.pr-survey{grid-template-columns:1fr;gap:12px}.pr-groups>div{padding:14px 18px}.pr-groups .sample-people{width:76px}.pr-survey{gap:24px}}
+</style>
+</head><body><nav id="nav" class="show">
     <a href="index.html" class="nav-logo">
       <span class="nav-rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>
       Carol.
@@ -685,6 +713,30 @@ main .pair{gap:clamp(32px,5vw,78px)}
 <div class="hcitem"><small>03</small><h4>Engagement faded after events</h4><p>Staff could explain a need in person, but seasonal campaigns gave visitors few reasons to return online. We needed a way to keep everyday needs visible year-round.</p></div></div>
 <h3 class="sub">Competitive analysis</h3><p>How do organizations turn a first encounter into ongoing support? We compared five child and family organizations, five monthly giving programs and two activity-based fundraising models. Four examples shaped our thinking.</p>
 <div class="hcbench"><div><div class="note-body"><h4>UNICEF</h4><p>Tied gift amounts to examples such as nutrition and emergency supplies.</p><p>Show what a gift can provide before asking for money.</p></div></div><div><div class="note-body"><h4>SickKids</h4><p>Welcomed monthly donors and followed up with stories and updates.</p><p>Distinguish what a gift could fund from what it actually achieved.</p></div></div><div><div class="note-body"><h4>Canadian Red Cross</h4><p>Let donors change amounts or skip payments through a portal.</p><p>Give donors control without relying on staff for every change.</p></div></div><div><div class="note-body"><h4>RBC Race for the Kids</h4><p>Invited people to join an activity and bring friends into fundraising.</p><p>Offer a way to take part before making a financial commitment.</p></div></div></div>
+<h3 class="sub" id="primary-research">Primary research: Interviews &amp; survey</h3>
+<div class="pr-study">
+<h4>Interviews with 7 people</h4>
+<div class="pr-groups"><div><span class="sample-people" aria-hidden="true"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg></span>3 past donors</div><div><span class="sample-people" aria-hidden="true"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg></span>2 non-donors</div><div><span class="sample-people" aria-hidden="true"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 27v-3a11 10 0 0 1 22 0v3q0 3-3 3H4q-3 0-3-3Z"/></svg></span>2 fundraising specialists</div></div>
+<p>We grouped our interview notes into nine themes. People wanted to know where their money would go, but even a small monthly gift could feel risky if they weren’t sure how to stop it.</p>
+<details><summary>Interview affinity map · 9 themes</summary>
+<div class="pr-map"><div style="border-top:5px solid #f5cfbb"><b>01</b><strong>Trust &amp; transparency</strong><p>People wanted to verify an unfamiliar charity’s credentials and see how much it spends on programs and administration.</p></div>
+<div style="border-top:5px solid #a6dcd4"><b>02</b><strong>Tangible impact</strong><p>A concrete example of what a gift buys made the work easier to remember. Follow-up reports helped donors see what changed over time.</p></div>
+<div style="border-top:5px solid #c9bfeb"><b>03</b><strong>Personal relevance</strong><p>A recommendation from a friend or a connection to a local issue could prompt someone to give.</p></div>
+<div style="border-top:5px solid #f6df92"><b>04</b><strong>Monthly commitment</strong><p>Some people compared monthly giving to an unwanted subscription. They wanted an affordable amount and a clear way to cancel.</p></div>
+<div style="border-top:5px solid #b0d6f5"><b>05</b><strong>Where to start</strong><p>Competing links left people unsure where to begin. They recognized “Donate” more readily than “Giving Basket.”</p></div>
+<div style="border-top:5px solid #f2bbcb"><b>06</b><strong>Checkout</strong><p>Unexpected redirects and required accounts interrupted the donation process, especially on a phone.</p></div>
+<div style="border-top:5px solid #b8dfbd"><b>07</b><strong>Communication</strong><p>Donors wanted occasional updates about progress. Repeated requests for money made messages easier to ignore.</p></div>
+<div style="border-top:5px solid #f4c891"><b>08</b><strong>Belonging &amp; participation</strong><p>Community events gave people a way to contribute their time and feel involved even when they couldn’t give money.</p></div>
+<div style="border-top:5px solid #c1ccee"><b>09</b><strong>Ethical storytelling</strong><p>Stories need consent. Families should be able to keep their identities private and choose whether to share their experiences.</p></div></div></details>
+<div class="pr-survey"><div><h4>Survey findings</h4>
+<p>When we asked what made a charity trustworthy, clear reporting on spending came first. Stories from people the charity had helped came second.</p>
+<p>Respondents also wanted to hear stories after donating. Email was the preferred channel, followed by social media. People generally preferred updates every few months over weekly messages.</p></div>
+<div class="pr-chart"><strong>What helps people trust a charity?</strong><div class="pr-caption">Top three choices · 23 people answered Q9 and could select multiple options.</div>
+<div class="pr-bar">Clear reporting on spending<b>17</b><div aria-hidden="true"><div style="width:73.91304347826086%"></div></div></div>
+<div class="pr-bar">Stories from people who received help<b>13</b><div aria-hidden="true"><div style="width:56.52173913043478%"></div></div></div>
+<div class="pr-bar">Work in the local community<b>9</b><div aria-hidden="true"><div style="width:39.130434782608695%"></div></div></div></div></div>
+<p><strong>How this shaped the design</strong> &nbsp; In the Care Kit Quest, players pack everyday supplies before deciding whether to give. The Information Bear offers optional stories that explain why a family might need those items while keeping real families’ identities private.</p>
+</div>
 <h3 class="sub">Personas</h3>
 <p>We started with three existing supporter groups. For the final design, we focused on <strong>young adults</strong> like Maya who want to see what their support could fund before deciding whether to give.</p>
 <div class="profiles">
