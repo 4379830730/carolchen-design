@@ -129,7 +129,14 @@ video{width:100%;border-radius:18px;background:#111;aspect-ratio:16/9}figcaption
 .fc-play-band{position:relative;--play-paper:#fffbf3;padding-bottom:clamp(48px,6vw,88px)}
 .fc-play-band::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--play-paper);z-index:-1;pointer-events:none}
 #prototype{display:flow-root;margin-top:clamp(24px,4vw,48px)}
-#prototype h3.sub{color:#104c2d}
+#prototype h3.sub{color:#104c2d;text-align:center;padding:12px 0}
+#prototype .play-invite{display:inline-block;position:relative;animation:playFloat 3.4s ease-in-out infinite}
+.play-invite svg{position:absolute;width:1.28em;height:auto;left:-1.48em;top:-.55em;color:#e7a122;pointer-events:none;animation:playTwinkle 2.6s ease-in-out infinite}
+.play-invite svg:last-child{left:auto;top:auto;right:-1.48em;bottom:-.55em;transform:rotate(180deg);animation-delay:-1.3s}
+@keyframes playFloat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+@keyframes playTwinkle{0%,100%{scale:.77;opacity:.62}50%{scale:1.07;opacity:1}}
+@media(max-width:390px){#prototype h3.sub{font-size:clamp(17px,6vw,23px)}}
+@media(prefers-reduced-motion:reduce){#prototype .play-invite,.play-invite svg{animation:none}}
 #prototype>p{color:#484842}
 #prototype>p strong{color:#263b30}
 #prototype h3{margin-top:0}
@@ -892,7 +899,7 @@ main .pair{gap:clamp(32px,5vw,78px)}
 <div id="story4" class="fc-story" hidden><strong>Guide Bear</strong>Meet your guide to the park. Guide Bear introduces the four areas and helps you decide where to explore first.</div>
 </div></div>
 <div id="prototype">
-<h3 class="sub">Let’s Play Together!</h3>
+<h3 class="sub"><span class="play-invite"><svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M14 2Q15 15 26 17Q15 19 14 32Q12 19 2 17Q12 15 14 2Z"/><path d="M32 0Q33 7 39 8Q33 9 32 16Q31 9 25 8Q31 7 32 0Z"/><circle cx="30" cy="27" r="2"/></svg>Let’s Play Together!<svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M14 2Q15 15 26 17Q15 19 14 32Q12 19 2 17Q12 15 14 2Z"/><path d="M32 0Q33 7 39 8Q33 9 32 16Q31 9 25 8Q31 7 32 0Z"/><circle cx="30" cy="27" r="2"/></svg></span></h3>
 <p>Try Friends Community as a guest. Choose any of the four areas to start exploring, meet the bears and play at your own pace.</p>
 <p>Use <strong>Reset</strong> on the left to start over or <strong>Fullscreen</strong> on the right to play in full screen.</p>
 <div class="play-shell">
