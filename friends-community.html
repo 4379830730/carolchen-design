@@ -126,7 +126,12 @@ svg{width:30px;height:30px;display:block;color:var(--forest)}li:first-child svg{
 .flow,.stats,.palette{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0;background:var(--paper);padding:24px;border-radius:16px}.flow li{font-weight:600;color:var(--forest)}.flow li:not(:last-child):after{content:' →';padding-left:8px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}.stats b{display:block;font-size:34px;letter-spacing:-.04em;color:var(--forest)}
 video{width:100%;border-radius:18px;background:#111;aspect-ratio:16/9}figcaption{font-size:14px;color:var(--muted);margin:12px 0 28px}
-#prototype{display:flow-root;margin-top:48px}
+.fc-play-band{position:relative;--play-paper:#fffbf3;padding-bottom:clamp(48px,6vw,88px)}
+.fc-play-band::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--play-paper);z-index:-1;pointer-events:none}
+#prototype{display:flow-root;margin-top:clamp(24px,4vw,48px)}
+#prototype h3.sub{color:#104c2d}
+#prototype>p{color:#484842}
+#prototype>p strong{color:#263b30}
 #prototype h3{margin-top:0}
 .testing .notes figure{min-width:0}
 .testing .notes figure img{object-fit:contain}
@@ -600,7 +605,7 @@ main .pair{gap:clamp(32px,5vw,78px)}
 .fc-intro p{margin:0}
 .fc-audience{display:flex;align-items:center;gap:15px;font-size:clamp(16px,1.45vw,22px);font-weight:700}
 .fc-audience span{width:clamp(88px,8.5vw,130px);aspect-ratio:236/116;flex:none;background:url(case-assets/popup-donor-art.jpg) 5.84% 9.04% / 650.85% auto no-repeat;mask-image:radial-gradient(circle at 24% 50%,#000 29%,transparent 30%),radial-gradient(circle at 76% 50%,#000 29%,transparent 30%)}
-#explore-map{width:100vw;margin-inline:calc(50% - 50vw);background:#fffbf3;min-height:calc(100svh - 117px);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:clip;padding:24px 0 14px;color:#104c2d;scroll-margin-top:12px}
+#explore-map{width:100vw;margin-inline:calc(50% - 50vw);background:var(--play-paper);min-height:calc(100svh - 117px);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:clip;padding:24px 0 14px;color:#104c2d;scroll-margin-top:12px}
 .fc-prompt{display:flex;gap:10px;align-items:center;font-size:clamp(15px,1.25vw,20px);font-weight:650;z-index:1}
 .fc-world{position:relative;width:min(100%,max(750px,calc(200svh - 380px)),1960px);aspect-ratio:2;isolation:isolate;container-type:inline-size}
 .fc-scenery{width:100%;height:100%;display:block;overflow:visible;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 3%,#000 98%,transparent);mask-composite:intersect}
@@ -719,7 +724,7 @@ main .pair{gap:clamp(32px,5vw,78px)}
 })();
 </script>
 <div id="contents" class="index"><img src="case-assets/bear.jpg" alt="Information Bear"><div><a href="#overview"><small>01</small>Project overview</a><a href="#role"><small>02</small>My role</a><a href="#process"><small>03</small>Human-centred design process</a><a href="#iterations"><small>04</small>Design iteration & evolution</a><a href="#solution"><small>05</small>Final solution</a><a href="#reflection"><small>06</small>Reflection</a></div></div>
-<aside class="side-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#role">My role</a><a href="#process">Research</a><a href="#iterations">Iterations</a><a href="#solution">Solution</a><a href="#prototype">Play Prototype</a><a href="#reflection">Reflection</a></aside>
+<aside class="side-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#role">My role</a><a href="#process">Research</a><a href="#iterations">Iterations</a><a href="#solution">Solution</a><a href="#prototype">Play Game</a><a href="#reflection">Reflection</a></aside>
 <section id="overview"><small>01 / Overview</small><h2>Project overview</h2>
 <div class="pair"><div><h3>The problem</h3><p>At events, a conversation can explain why a family might need help. Online, a first-time donor could encounter two donation forms before understanding how the Foundation differs from the agency it supports.</p></div>
 <div><h3>The opportunity</h3><p>We wanted young adults to be able to explore a specific need before deciding whether to give. Could a short game offer some of the context people get in person and a reason to come back?</p></div></div>
@@ -866,6 +871,7 @@ main .pair{gap:clamp(32px,5vw,78px)}
 <div><h3>Target User</h3><div class="fc-audience"><span aria-hidden="true"></span>Young Donors</div></div>
 <div><h3>Value Proposition</h3><p>Friends Community helps young adults discover the Foundation’s work through play. They create a Bear Friend, explore four areas and play mini-games to learn about local needs and ways to help.</p></div>
 </div>
+<div class="fc-play-band">
 <div id="explore-map" role="group" aria-label="Explore Friends Community">
 <div class="fc-prompt"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17 5 9q-1-3 2-3l6 8-1-3q1-3 4 0 1-3 4 0 3-1 5 6l-1 5-8 4L5 21q-1-3 4-2Z M2 4l-1-1 M8 2l1-1 M12 6h2 M2 12l-1 1"/></svg><span>Hover or tap to explore</span></div>
 <div class="fc-world">
@@ -886,7 +892,7 @@ main .pair{gap:clamp(32px,5vw,78px)}
 <div id="story4" class="fc-story" hidden><strong>Guide Bear</strong>Meet your guide to the park. Guide Bear introduces the four areas and helps you decide where to explore first.</div>
 </div></div>
 <div id="prototype">
-<h3 class="sub">Play Prototype</h3>
+<h3 class="sub">Let’s Play Together!</h3>
 <p>Try Friends Community as a guest. Choose any of the four areas to start exploring, meet the bears and play at your own pace.</p>
 <p>Use <strong>Reset</strong> on the left to start over or <strong>Fullscreen</strong> on the right to play in full screen.</p>
 <div class="play-shell">
@@ -895,6 +901,7 @@ main .pair{gap:clamp(32px,5vw,78px)}
 <button type="button" id="game-full" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Fullscreen</span></button>
 </div>
 <iframe title="Friends Community playable prototype" src="https://friends-community-v3.vercel.app/art?v3-review=onboarding" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+</div>
 </div>
 </div>
 <div class="design-guides">
