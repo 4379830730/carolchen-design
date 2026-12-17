@@ -7,7 +7,7 @@ body nav.portfolio-bar:is(#nav,#main-nav) {
   box-sizing:border-box; display:flex; align-items:center; justify-content:space-between;
   width:100%; height:var(--bar-size)!important; min-height:0; margin:0;
   padding:0 var(--inset)!important; gap:8px; white-space:nowrap;
-  color:var(--nav-ink); font:500 var(--nav-type)/1 "Bricolage Grotesque",Arial,sans-serif;font-optical-sizing:none;
+  color:var(--nav-ink); font:600 var(--nav-type)/1 Arial,Helvetica,sans-serif;
   -webkit-text-size-adjust:100%; text-size-adjust:100%; overflow:visible;
 }
 body nav.portfolio-bar#nav[data-case="friends"],body nav.portfolio-bar#nav[data-case="kiosk"]{
