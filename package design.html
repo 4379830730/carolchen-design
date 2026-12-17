@@ -446,6 +446,7 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
 <style>
 @font-face{font-family:'Jersey 10';src:url('fonts/jersey10/Jersey10-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 </style>
+<style>svg.ui-glyph{display:inline-block;vertical-align:-.14em;flex:none;pointer-events:none}</style>
 </head>
 <body>
 
@@ -504,12 +505,12 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
   </div>
 
   <div id="detail-panel">
-    <button id="close-btn" onclick="closeDetail()" title="Back">✕</button>
+    <button id="close-btn" onclick="closeDetail()" title="Back" aria-label="Back"><svg class="ui-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
     <div id="gallery-wrap">
       <div id="gallery-track"></div>
-      <button class="g-nav-btn" id="g-prev" onclick="gMove(-1)">←</button>
-      <button class="g-nav-btn" id="g-next" onclick="gMove(1)">→</button>
+      <button class="g-nav-btn" aria-label="Previous image" id="g-prev" onclick="gMove(-1)"><svg class="ui-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+      <button class="g-nav-btn" aria-label="Next image" id="g-next" onclick="gMove(1)"><svg class="ui-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
       <div id="g-dots"></div>
     </div>
   </div>
@@ -606,7 +607,7 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
       </div>
       <div class="pkg-content" style="background:${p.bg}">
         <img src="${p.cover}" alt="${p.name}" draggable="false">
-        <div class="pkg-card-cta">Open <div class="arrow-circle">→</div></div>
+        <div class="pkg-card-cta">Open <div class="arrow-circle"><svg class="ui-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></div></div>
       </div>
     `;
     el.setAttribute('role', 'button');
