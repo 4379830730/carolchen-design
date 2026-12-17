@@ -39,8 +39,36 @@
 @font-face{font-family:'Jersey 10';src:url('fonts/jersey10/Jersey10-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 </style>
 <style>svg.ui-glyph{display:inline-block;vertical-align:-.14em;flex:none;pointer-events:none}</style>
+<link rel="stylesheet" href="portfolio-nav.css">
 </head>
-<body><nav aria-label="Main navigation"><a class="logo" href="index.html"><span class="nav-rabbit" aria-hidden="true"><img src="favicon.png" alt=""></span>Carol.</a><div class="navlinks"><a href="index.html#projects">Work</a><a href="about.html">About</a><a href="resume.html" aria-current="page">Resume</a><a href="mailto:YauchiTATA@gmail.com">Contact</a></div></nav>
+<body><nav id="nav" data-case="resume" class="portfolio-bar" aria-label="Portfolio">
+  <a class="cc-home" href="index.html" aria-label="Carol Chen home">
+    <svg class="cc-rabbit" viewBox="0 0 722 690" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="var(--rabbit)" d="M0 690V59H71V0H255V59H321V320H401V59H467V0H651V59H722V690Z"/>
+      <path fill="#f14f9b" d="M104 105h122v214H104zM496 105h122v214H496z"/>
+      <path fill="var(--eyes)" d="M186 466h86v87h-86zM449 466h86v87h-86z"/>
+    </svg>
+    <svg class="cc-word" viewBox="0 0 36 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 7H7V9H6V10H1V9H0V1H1V0H6V1H7V3H5V2H3V3H2V7H3V8H5ZM9 9H8V6H9V5H13V4H8V3H9V2H14V3H15V10H13V9H12V10H9ZM10 8H13V7H10ZM20 4H19V5H18V10H16V2H18V3H19V2H21V3H22V4H21V5H20ZM23 3H24V2H29V3H30V9H29V10H24V9H23ZM28 4H25V8H28ZM31 0H33V10H31ZM34 8H36V10H34Z"/></svg>
+  </a>
+  <div class="cc-items">
+    <a href="index.html#projects">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.html" aria-current="page">Resume</a>
+    <div class="cc-contact">
+      <button type="button" aria-expanded="false" aria-controls="cc-menu">Contact</button>
+      <div id="cc-menu" hidden>
+        <a href="https://www.linkedin.com/in/carol-chen-6a4a75329/" target="_blank" rel="noopener noreferrer"><img src="icon-linkedin.png" alt="">LinkedIn</a>
+        <a href="https://www.instagram.com/yougedashuaige?igsh=MW1qc3p1NmJnODJueA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><img src="icon-instagram.png" alt="">Instagram</a>
+        <a href="mailto:YauchiTATA@Gmail.com"><img src="icon-mail.png" alt="">Email</a>
+      </div>
+    </div>
+    <button type="button" class="cc-mode" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 14A10 10 0 0 1 10 2.2 10 10 0 1 0 21.8 14Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </div>
+</nav>
+<script src="portfolio-nav.js"></script>
 <main class="wrap"><header class="intro"><div><div class="eyebrow">A little more about my work</div><h1>My resume<span style="color:#17151a">.</span></h1></div><button class="print" type="button" onclick="window.print()"><svg class="ui-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M5 13l7 7 7-7"/></svg> &nbsp; Save as PDF</button></header>
 <article class="sheet"><header class="masthead"><div><h2 class="name">CAROL CHEN</h2><p class="role">UX / UI Designer</p></div><div class="contact"><span>Canada</span><a href="mailto:YauchiTATA@gmail.com">YauchiTATA@gmail.com</a><a href="https://carolchendesign.cc">carolchendesign.cc</a><a href="https://www.linkedin.com/in/carol-chen-6a4a75329/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ui-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
 <p class="summary">UX/UI designer with a background in graphic design and experience collaborating on client projects. Combining user research, wireframing, prototyping and visual design to create accessible digital experiences.</p>

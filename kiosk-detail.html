@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('field-guide-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+
 <title>Brantford Bus Kiosk — Carol Chen</title>
 <meta name="description" content="How our team tested a touchscreen, physical keyboard and printed itinerary with riders at Brantford Transit Terminal.">
 <link rel="icon" href="favicon.png">
@@ -29,7 +29,7 @@ header{height:72px}.brand{gap:8px;font:36px 'Jersey 10',sans-serif}.brand img{wi
 html.dark #theme:hover{background:#fff}
 html.dark #theme:hover img{filter:brightness(0)}
 @media(max-width:768px){#theme img{width:16px;height:16px}}
-#top{background:var(--paper);overflow:hidden}
+#top{background:var(--paper);overflow:clip}
 .hero{display:grid;grid-template-columns:47% 50%;gap:3%;align-items:center;padding:clamp(20px,3.6vh,44px) 0}
 h1,h2,h3{font-weight:800;line-height:1.04;letter-spacing:-.052em;text-wrap:balance}
 h1{font-size:clamp(50px,min(5.7vw,9.4svh),76px);font-weight:700;line-height:1.12;letter-spacing:normal;word-spacing:.035em;margin:clamp(24px,3.6svh,36px) 0 0}
@@ -238,13 +238,38 @@ main figure:has(button:not(.flow-crop)) figcaption{text-align:center;font-size:1
 }
 </style>
 <style>svg.ui-glyph{display:inline-block;vertical-align:-.14em;flex:none;pointer-events:none}.award svg.ui-glyph{width:1em;height:1em}.actions a[href="#film"]{display:inline-flex;align-items:center;gap:8px}</style>
+<link rel="stylesheet" href="portfolio-nav.css">
 </head>
 <body>
 <div id="top">
-<header>
-<a class="brand" href="https://carolchendesign.cc/index.html"><img src="favicon.png" alt="">Carol.</a>
-<nav aria-label="Portfolio" class="links"><a href="https://carolchendesign.cc/index.html#projects">Work</a><a href="https://carolchendesign.cc/about.html">About</a><a href="https://carolchendesign.cc/resume.html">Resume</a><a href="#contact">Contact</a><button id="theme" aria-label="Dark mode" aria-pressed="false"><img src="image_df6b67.png" alt=""></button></nav>
-</header>
+<nav id="nav" data-case="kiosk" class="portfolio-bar" aria-label="Portfolio">
+  <a class="cc-home" href="index.html" aria-label="Carol Chen home">
+    <svg class="cc-rabbit" viewBox="0 0 722 690" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="var(--rabbit)" d="M0 690V59H71V0H255V59H321V320H401V59H467V0H651V59H722V690Z"/>
+      <path fill="#f14f9b" d="M104 105h122v214H104zM496 105h122v214H496z"/>
+      <path fill="var(--eyes)" d="M186 466h86v87h-86zM449 466h86v87h-86z"/>
+    </svg>
+    <svg class="cc-word" viewBox="0 0 36 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 7H7V9H6V10H1V9H0V1H1V0H6V1H7V3H5V2H3V3H2V7H3V8H5ZM9 9H8V6H9V5H13V4H8V3H9V2H14V3H15V10H13V9H12V10H9ZM10 8H13V7H10ZM20 4H19V5H18V10H16V2H18V3H19V2H21V3H22V4H21V5H20ZM23 3H24V2H29V3H30V9H29V10H24V9H23ZM28 4H25V8H28ZM31 0H33V10H31ZM34 8H36V10H34Z"/></svg>
+  </a>
+  <div class="cc-items">
+    <a href="index.html#projects">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.html">Resume</a>
+    <div class="cc-contact">
+      <button type="button" aria-expanded="false" aria-controls="cc-menu">Contact</button>
+      <div id="cc-menu" hidden>
+        <a href="https://www.linkedin.com/in/carol-chen-6a4a75329/" target="_blank" rel="noopener noreferrer"><img src="icon-linkedin.png" alt="">LinkedIn</a>
+        <a href="https://www.instagram.com/yougedashuaige?igsh=MW1qc3p1NmJnODJueA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><img src="icon-instagram.png" alt="">Instagram</a>
+        <a href="mailto:YauchiTATA@Gmail.com"><img src="icon-mail.png" alt="">Email</a>
+      </div>
+    </div>
+    <button type="button" class="cc-mode" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 14A10 10 0 0 1 10 2.2 10 10 0 1 0 21.8 14Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </div>
+</nav>
+<script src="portfolio-nav.js"></script>
 <div class="wrap">
 <div class="hero">
 <div class="cover-copy">
@@ -350,18 +375,6 @@ main figure:has(button:not(.flow-crop)) figcaption{text-align:center;font-size:1
 <dialog aria-label="Full-size image"><img alt=""><button aria-label="Close"><svg class="ui-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 <script>
 const root=document.documentElement;
-const theme=document.querySelector('#theme');
-function syncTheme(){
-  const dark=root.classList.contains('dark');
-  theme.setAttribute('aria-pressed',dark);
-  theme.querySelector('img').src=dark?'image_df6b4a.png':'image_df6b67.png';
-}
-syncTheme();
-theme.onclick=()=>{
-  const dark=root.classList.toggle('dark');
-  syncTheme();
-  try{localStorage.setItem('field-guide-theme',dark?'dark':'light')}catch(e){}
-};
 const links=[...document.querySelectorAll('.rail a:not(:last-child)')];
 const chapters=links.map(link=>document.querySelector(link.hash));
 function readPosition(){
