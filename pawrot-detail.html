@@ -8,7 +8,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,800&family=Jersey+10&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,800&display=swap" rel="stylesheet">
   
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -401,7 +401,11 @@ nav .nav-links>a,nav .nav-item-dropdown>a{font-size:clamp(10px,2.65vw,12px)!impo
 nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
 }
 @media(max-width:365px){nav:is(#main-nav,#nav){padding-inline:3vw!important}nav .nav-links{gap:5px!important}nav .nav-logo{font-size:24px!important;gap:3px!important}}
-</style></head>
+</style><link rel="preload" href="fonts/jersey10/Jersey10-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:'Jersey 10';src:url('fonts/jersey10/Jersey10-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+</style>
+</head>
 <body>
 
 <div id="cursor"></div>

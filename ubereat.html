@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Jersey+10&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 
 <style>
 /* ── PORTFOLIO STANDARD VARIABLES ── */
@@ -386,8 +386,8 @@ section{padding:90px 2.5rem 70px;position:relative;}
 .mdesc{font-size:14px;color:rgba(255,255,255,.6);line-height:1.5;font-weight:300;margin-bottom:1rem; flex: 1; font-family: 'DM Sans', sans-serif;}
 .mtags{display:flex;flex-wrap:wrap;gap:5px;}
 .mtag{font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.07);}
-.m-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 15px; margin-top: 1.5rem; width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
-.m-btn:hover { background: var(--theme-f3); color: #000; border-color: var(--theme-f3); }
+
+
 .m-tasks-wrap { margin-top: 4rem; padding-top: 3rem; padding-left: 40px; padding-right: 40px; border-top: 1px solid rgba(255,255,255,0.06); }
 .m-tasks-title { font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 700; color: #00CF41; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 12px; }
 .m-tasks-sub { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 2rem; font-family: 'DM Sans', sans-serif; }
@@ -540,7 +540,30 @@ nav .nav-links>a,nav .nav-item-dropdown>a{font-size:clamp(10px,2.65vw,12px)!impo
 nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
 }
 @media(max-width:365px){nav:is(#main-nav,#nav){padding-inline:3vw!important}nav .nav-links{gap:5px!important}nav .nav-logo{font-size:24px!important;gap:3px!important}}
-</style></head>
+</style><link rel="preload" href="fonts/jersey10/Jersey10-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:'Jersey 10';src:url('fonts/jersey10/Jersey10-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+</style>
+<style>
+.study-nav{position:fixed;inset:0 0 auto;z-index:201;height:56px;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,62px);background:#111;color:white;transform:translateY(-100%);border-bottom:1px solid #333}
+.study-nav a{display:flex;align-items:center;height:100%;font:700 11px/1.3 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#ddd}
+.study-nav a:hover,.study-nav [aria-current]{color:#38df82}
+.study-nav::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#06c167;transform-origin:left;transform:scaleX(var(--read,0))}
+.reading #nav{transform:translateY(-100%);visibility:hidden}
+.reading .study-nav{transform:none}
+section[id]{scroll-margin-top:56px}
+@media(max-width:680px){
+.study-nav{height:48px;justify-content:space-evenly;gap:0}
+.study-nav a{font-size:clamp(9px,2.6vw,11px);letter-spacing:0}
+.study-nav a:last-child{display:none}
+section[id]{scroll-margin-top:48px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.study-nav,#nav{transition:transform .24s,background .5s}
+}
+</style>
+</head>
 <body>
 
 <div id="cursor"></div>
@@ -574,6 +597,11 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
       <img id="theme-icon" src="image_df6b67.png" alt="Theme icon">
     </button>
   </div>
+</nav>
+<nav class="study-nav" aria-label="Case study chapters" inert>
+  <a href="#contents">Intro</a><a href="#tldr">Summary</a><a href="#findings">Findings</a>
+  <a href="#actions">Actions</a><a href="#methodology">Methods</a><a href="#reflection">Reflection</a>
+  <a href="#hero" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 16V2M3 8l6-6 6 6"/></svg></a>
 </nav>
 
 <section id="hero" style="position: relative; background: #050505;">
@@ -1196,10 +1224,7 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
         <div class="mname">Usability Study</div>
         <div class="mdesc">Remote moderated testing via Zoom with 5 real Uber Eats users (ages 20–25). Three tasks with SEQ, UMUX-Lite, task success rate, error rate, and time-on-task.</div>
         <div class="mtags"><span class="mtag">N=5 Users</span><span class="mtag">Remote/Zoom</span><span class="mtag">SEQ + UMUX-Lite</span><span class="mtag">Affinity Map</span></div>
-        <a href="usability.html" target="_blank" class="m-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> 
-          Click for more data
-        </a>
+
       </div>
       <div class="mcard mc2">
         <div class="mnum">02</div>
@@ -1209,10 +1234,7 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
         <div class="mname">PURE Study</div>
         <div class="mdesc">In-person expert evaluation by 3 UX Master's students (WLU). Each step rated on PURE 1–3 friction scale. Qualitative data analyzed via Affinity Mapping in Figma.</div>
         <div class="mtags"><span class="mtag">N=3 Experts</span><span class="mtag">In-Person</span><span class="mtag">PURE 1–3 Scale</span><span class="mtag">17 Steps</span></div>
-        <a href="pure.html" target="_blank" class="m-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> 
-          Click for more data
-        </a>
+
       </div>
       <div class="mcard mc3">
         <div class="mnum">03</div>
@@ -1222,10 +1244,7 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
         <div class="mname">AI Heuristic Eval</div>
         <div class="mdesc">Gemini (Thinking) used as AI participant proxy with simulated think-aloud. Same 3 tasks evaluated against Nielsen's 10 Heuristics with SEQ scores recorded.</div>
         <div class="mtags"><span class="mtag">Gemini Thinking</span><span class="mtag">Nielsen's 10H</span><span class="mtag">SEQ Scores</span><span class="mtag">Think-Aloud</span></div>
-        <a href="https://4379830730.github.io/uber_eats_ux_A/" target="_blank" class="m-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> 
-          Click for more data
-        </a>
+
       </div>
     </div>
     
@@ -1641,6 +1660,32 @@ nav .theme-toggle{width:32px!important;height:32px!important;margin:0!important}
       setTimeout(() => { spark.remove(); }, duration);
     }
   });
+</script>
+<script>
+(() => {
+  const bar = document.querySelector('.study-nav');
+  const chapters = Array.from(bar.querySelectorAll('a:not([href="#hero"])'), link => ({
+    link, section: document.querySelector(link.hash)
+  }));
+  function update() {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const progress = Math.max(0, Math.min(1, scrollY / Math.max(total, 1)));
+    const reading = chapters[0].section.getBoundingClientRect().top <= bar.offsetHeight + 2;
+    document.body.classList.toggle('reading', reading);
+    bar.inert = !reading;
+    bar.style.setProperty('--read', progress);
+    const active = progress >= .999 ? chapters.at(-1) :
+      chapters.findLast(item => item.section.getBoundingClientRect().top <= innerHeight * .3);
+    chapters.forEach(item => {
+      if (item === active) item.link.setAttribute('aria-current','location');
+      else item.link.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  addEventListener('pageshow', update);
+  update();
+})();
 </script>
 </body>
 </html>
