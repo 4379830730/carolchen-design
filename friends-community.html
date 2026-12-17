@@ -691,11 +691,10 @@ body:not(.dark) #nav .nav-logo{color:var(--ink)!important}
 .preface{text-align:center;padding:0 0 clamp(72px,9vw,150px)}
 #about-project{padding:clamp(84px,13svh,170px) 0;min-height:80svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .preface .summary{max-width:min(100%,63ch)}
-#contents.index{width:min(100%,680px);margin-inline:auto;border-top:1px solid var(--line);padding-top:clamp(60px,8vw,110px)}
-#contents a{justify-content:center;position:relative;padding-inline:30px}
-#contents a small{position:absolute;left:0}
+#contents.index{box-sizing:border-box;width:min(100%,680px);margin-inline:auto;text-align:left;padding-inline:clamp(0px,calc((100% - 540px)/2),78px);border-top:1px solid var(--line);padding-top:clamp(60px,8vw,110px)}
+#contents a{display:grid;grid-template-columns:2ch 1fr;gap:clamp(14px,2vw,24px);align-items:baseline;justify-items:start}
 .preface .summary{font:400 clamp(19px,1.55vw,25px)/1.48 var(--sans);letter-spacing:-.016em;margin:22px 0 30px;text-wrap:balance}
-.preface .credits{display:block}.preface .team{font-size:15px;max-width:none;margin:0 0 20px;text-wrap:pretty;color:var(--muted)}.preface .case-logos{width:fit-content;margin:auto;gap:22px}
+.preface .credits{margin-top:clamp(20px,3vw,52px)}.preface .team{font-size:15px;max-width:none;margin:0;text-wrap:pretty;color:var(--muted)}.preface .case-logos{width:fit-content;margin:0;gap:22px}
 html:not(.dark) .preface .case-logos{padding:0}
 .preface .team strong{color:var(--ink);font-size:16px;margin-bottom:4px}
 .preface small{color:var(--forest);font-weight:700;letter-spacing:.1em}
@@ -704,7 +703,7 @@ html:not(.dark) .preface .case-logos{padding:0}
 #contents{scroll-margin-top:35px}
 #contents.index{display:block;background:transparent}
 
-#contents a{font-size:clamp(16px,1.35vw,22px);padding:15px 30px;letter-spacing:-.02em;line-height:1.3}
+#contents a{font-size:clamp(16px,1.35vw,22px);padding:15px 0;letter-spacing:-.02em;line-height:1.3}
 #contents a:hover{color:var(--orange)}
 body .side-nav,body .side-nav.show{display:flex!important;position:fixed;inset:0 0 auto;justify-content:center;align-items:center;flex-direction:row;gap:clamp(14px,3vw,62px);height:56px;background:var(--bg);transform:translateY(-100%);border-bottom:1px solid var(--line);transition:transform .28s;z-index:94}
 body .side-nav.show{transform:none}
@@ -1096,7 +1095,7 @@ html{scroll-behavior:smooth}
 </div></div></section>
 <section id="reflection"><small>06 / Looking back</small><h2>Reflection</h2>
 
-<blockquote class="takeaway">“A player might leave without donating because they’re not ready to give, or because they couldn’t find the option.”</blockquote><div class="reflection-grid">
+<blockquote class="takeaway">“Watching someone get stuck at checkout and still call it easy changed how I read usability scores.”</blockquote><div class="reflection-grid">
 <div><h3>How feedback changed the game</h3>
 <p>Our client liked the idea of using a game to introduce the Foundation’s programs. They also pointed out that a house could be a sensitive symbol for some families. That one comment turned our village into a park.</p>
 <p>Our expert reviewer noticed two promises the interface seemed to make. “Rent This Object” sounded like a recurring charge, and watching an object change colour could suggest that a gift had reached a family. We had no way to verify that.</p>
@@ -1109,9 +1108,9 @@ html{scroll-behavior:smooth}
 <p>I’d conducted research before, but this game made it harder to give people enough direction without giving away the next step. I invited participants to think aloud. Once they got absorbed in a task, they often went quiet.</p>
 <p>I learned to plan follow-up questions alongside the tasks. If someone paused on the map, I could wait until the task ended and ask what they were looking for at that moment. That gave me a way to understand their decisions without steering them toward the answer.</p></div>
 <div><h3>What changed in my UX practice</h3>
-<p>One moment from our early testing has stayed with me. A participant gave the donation process a 6 out of 7 for ease. They never made it past checkout. I kept wondering what had felt easy to them and what had stopped them.</p>
+<p>In an early test, one participant rated the donation process 6 out of 7 for ease, even though they never made it past checkout. If I’d only looked at the rating, I would have missed the moment they needed help.</p>
 <p>When I analyzed the V4 results, I found myself looking for moments like that. Players could explain why a family might need a care kit, yet some had trouble finding both ways to donate. I was proud that the idea behind the game had come across, but I’d overlooked how much effort it could take to act on it.</p>
-<p>I’ve started paying closer attention to what happens after someone says they enjoyed an experience. A player might leave without donating because they’re not ready to give, or because they couldn’t find the option. Those two visits might look identical in the numbers. As a designer, I want to know which one I’m looking at.</p></div>
+<p>Now I plan two separate tasks. First, I ask players to explain in their own words what the Foundation does. Then I ask them to show me how they’d support it, without pointing them to a button. That second task tells me where the design still gets in their way.</p></div>
 </div></section></main>
 <footer>
   <div class="ft-label">Let's Connect</div>
