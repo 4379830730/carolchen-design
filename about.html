@@ -486,6 +486,9 @@
       text-decoration: none;
       transition: background .3s, color .3s, border-color .3s;
     }
+    .award-source { display: inline-block; margin: 16px 0 0 16px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+    .award-source:hover { color: var(--accent); }
+    @media (max-width: 1100px) { .award-source { display: block; width: fit-content; margin-left: 0; } }
     .award-link:hover { background: var(--black); border-color: var(--black); }
     .award-img {
       flex: 1;
@@ -830,6 +833,7 @@ body.dark-mode .nav-rabbit img { filter: drop-shadow(1px 0 0 white) drop-shadow(
         <p>My team and I won Bronze at HCI International 2026, competing against 35 student teams from around the world — an incredible honour to represent Wilfrid Laurier University and Canada on an international stage. Held in Montreal alongside thousands of researchers and designers, earning this Student Design Competition honour was a surreal milestone for all of us.</p>
         <p>Our project reimagined the City of Brantford Transit experience — what began as an academic assignment grew into something we deeply believed in: better, more accessible mobility for riders. Thank you to Professor John E. Munoz for championing our vision from the very beginning, and to my incredible teammates Yash Goswami, Swarali Gogate (Hindlekar), Congxi D., and Jason — this milestone belongs to all of us.</p>
         <a href="kiosk-detail.html" class="award-link">View the award-winning project →</a>
+        <a class="award-source" href="https://2026.hci.international/Student_Design_Competition-Awards.html" target="_blank" rel="noopener noreferrer">View official HCII results ↗</a>
       </div>
       <div class="award-img">
         <img src="hci2026.jpg" alt="HCII 2026 Bronze Award — Brantford Bus Kiosk Project">
