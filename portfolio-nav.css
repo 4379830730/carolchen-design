@@ -53,11 +53,11 @@ html.dark .print{color:var(--paper)}
 :is(html.dark,body.dark-mode) .portfolio-bar #cc-menu img{filter:brightness(0) invert(1)}
 @media(max-width:960px){body nav.portfolio-bar:is(#nav,#main-nav){--bar-size:72px;--inset:5vw;--gap:20px;--nav-type:11px;--bunny:21px;--letters:18px}}
 @media(max-width:680px){
-  body nav.portfolio-bar:is(#nav,#main-nav){--bar-size:62px;--inset:4.5vw;--gap:clamp(10px,3.1vw,18px);--nav-type:clamp(9px,2.55vw,11px);--bunny:16px;--letters:14px;--mark-gap:5px;--mode:32px}
+  body nav.portfolio-bar:is(#nav,#main-nav){--bar-size:62px;--inset:4.5vw;--gap:clamp(10px,3.1vw,18px);--nav-type:clamp(9px,2.55vw,11px);--bunny:15px;--letters:13px;--mark-gap:4px;--mode:32px}
   .portfolio-bar .cc-items :is(button,a){letter-spacing:.035em}
   .portfolio-bar .cc-mode svg{width:16px;height:16px}
 }
-@media(max-width:365px){body nav.portfolio-bar:is(#nav,#main-nav){--inset:4vw;--gap:2.7vw;--nav-type:9px;--letters:13px;--bunny:15px;--mark-gap:4px;--mode:28px}}
-@media(max-width:319px){body nav.portfolio-bar:is(#nav,#main-nav){--inset:2vw;--gap:2vw;--nav-type:8px;--letters:12px;--bunny:14px}}
+@media(max-width:365px){body nav.portfolio-bar:is(#nav,#main-nav){--inset:4vw;--gap:2.7vw;--nav-type:9px;--letters:12px;--bunny:14px;--mark-gap:4px;--mode:28px}}
+@media(max-width:319px){body nav.portfolio-bar:is(#nav,#main-nav){--inset:2vw;--gap:2vw;--nav-type:8px;--letters:11px;--bunny:13px}}
 }
 @media print{nav.portfolio-bar{display:none!important}}
